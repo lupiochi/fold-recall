@@ -1,0 +1,134 @@
+{
+ "benchmark": {
+  "domains": 108,
+  "splits": {
+   "test": 100,
+   "dev": 8
+  },
+  "residues": 5601
+ },
+ "domains_in_table_with_one_sequence_and_a_wild_type_dg": 358,
+ "domains_passing_the_benchmark_eligibility_rules": 259,
+ "loose_without_benchmark_domains": 250,
+ "loose_without_same_homology_unit": 172,
+ "loose_after_step2": {
+  "domains": 172,
+  "by_stratum": {
+   "designed": 103,
+   "natural": 69
+  },
+  "singles_numeric": 157502,
+  "singles_broken": 3128,
+  "singles_tolerated": 42870
+ },
+ "strict_after_step2": {
+  "domains": 98,
+  "by_stratum": {
+   "designed": 63,
+   "natural": 35
+  },
+  "singles_numeric": 92537,
+  "singles_broken": 3128,
+  "singles_tolerated": 42870
+ },
+ "filter_flags_real_domains": {
+  "identity_ge_30_cov_ge_50": 166,
+  "evalue_le_1e-3": 98,
+  "either": 167
+ },
+ "filter_flags_shuffled_null": {
+  "identity_ge_30_cov_ge_50": 163,
+  "evalue_le_1e-3": 0,
+  "either": 163
+ },
+ "filter_flags_by_stratum": {
+  "real": {
+   "designed": {
+    "identity_ge_30_cov_ge_50": 102,
+    "evalue_le_1e-3": 90,
+    "either": 102,
+    "n": 103
+   },
+   "natural": {
+    "identity_ge_30_cov_ge_50": 64,
+    "evalue_le_1e-3": 8,
+    "either": 65,
+    "n": 69
+   }
+  },
+  "shuffled_null": {
+   "designed": {
+    "identity_ge_30_cov_ge_50": 99,
+    "evalue_le_1e-3": 0,
+    "either": 99,
+    "n": 103
+   },
+   "natural": {
+    "identity_ge_30_cov_ge_50": 64,
+    "evalue_le_1e-3": 0,
+    "either": 64,
+    "n": 69
+   }
+  }
+ },
+ "loose_after_filter_either": {
+  "domains": 5,
+  "by_stratum": {
+   "natural": 4,
+   "designed": 1
+  },
+  "singles_numeric": 5632,
+  "singles_broken": 324,
+  "singles_tolerated": 2120
+ },
+ "strict_after_filter_either": {
+  "domains": 5,
+  "by_stratum": {
+   "natural": 4,
+   "designed": 1
+  },
+  "singles_numeric": 5632,
+  "singles_broken": 324,
+  "singles_tolerated": 2120
+ },
+ "loose_after_filter_evalue_only": {
+  "domains": 74,
+  "by_stratum": {
+   "natural": 61,
+   "designed": 13
+  },
+  "singles_numeric": 74261,
+  "singles_broken": 1724,
+  "singles_tolerated": 17867
+ },
+ "strict_after_filter_evalue_only": {
+  "domains": 38,
+  "by_stratum": {
+   "natural": 30,
+   "designed": 8
+  },
+  "singles_numeric": 40170,
+  "singles_broken": 1724,
+  "singles_tolerated": 17867
+ },
+ "loose_after_filter_identity_only": {
+  "domains": 6,
+  "by_stratum": {
+   "natural": 5,
+   "designed": 1
+  },
+  "singles_numeric": 6838,
+  "singles_broken": 415,
+  "singles_tolerated": 2402
+ },
+ "strict_after_filter_identity_only": {
+  "domains": 6,
+  "by_stratum": {
+   "natural": 5,
+   "designed": 1
+  },
+  "singles_numeric": 6838,
+  "singles_broken": 415,
+  "singles_tolerated": 2402
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "created": "2026-12-08 15:25:25 +0100",
+ "items": "items_v3",
+ "n_items": 400,
+ "models": [
+  {
+   "name": "facebook/esm2_t33_650M_UR50D",
+   "commit": "08e4846e537177426273712802403f7ba8261b6c",
+   "dtype": "torch.float32",
+   "training_mode": false,
+   "n_parameters": 652356534,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "seconds": 69.5,
+   "n_sequences": 400,
+   "repeat_max_abs_diff": 0.0,
+   "repeat_n": 5,
+   "reproduces_baselines_max_abs_diff": 4.440892098500626e-16
+  },
+  {
+   "name": "facebook/esm2_t6_8M_UR50D",
+   "commit": "c731040fcd8d73dceaa04b0a8e6329b345b0f5df",
+   "dtype": "torch.float32",
+   "training_mode": false,
+   "n_parameters": 7840794,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "seconds": 1.4,
+   "n_sequences": 400,
+   "repeat_max_abs_diff": 0.0,
+   "repeat_n": 5
+  },
+  {
+   "name": "facebook/esm2_t12_35M_UR50D",
+   "commit": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+   "dtype": "torch.float32",
+   "training_mode": false,
+   "n_parameters": 33993874,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "seconds": 3.8,
+   "n_sequences": 400,
+   "repeat_max_abs_diff": 0.0,
+   "repeat_n": 5
+  },
+  {
+   "name": "facebook/esm2_t30_150M_UR50D",
+   "commit": "a695f6045e2e32885fa60af20c13cb35398ce30c",
+   "dtype": "torch.float32",
+   "training_mode": false,
+   "n_parameters": 148796794,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "seconds": 13.1,
+   "n_sequences": 400,
+   "repeat_max_abs_diff": 0.0,
+   "repeat_n": 5
+  },
+  {
+   "name": "facebook/esm2_t36_3B_UR50D",
+   "commit": "476b639933c8baad5ad09a60ac1a87f987b656fc",
+   "dtype": "torch.float32",
+   "training_mode": false,
+   "n_parameters": 2841632194,
+   "missing_keys": [],
+   "unexpected_keys": [],
+   "seconds": 170.3,
+   "n_sequences": 400,
+   "repeat_max_abs_diff": 0.0,
+   "repeat_n": 5
+  }
+ ],
+ "settings": {
+  "dtype": "float32",
+  "allow_tf32": false,
+  "autocast": false,
+  "batch_size": 128,
+  "torch_threads": 4
+ },
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "4.48.1",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ }
+}

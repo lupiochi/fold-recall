@@ -1,0 +1,5 @@
+arm,split,n_chains,seconds_per_chain,peak_gpu_bytes,epoch
+P4-LLM,test,2173,0.0544,19005209088,6
+P4-LLM-R,test,2173,0.0281,19005209088,6
+P4-SCR,test,2173,0.0276,2085309440,6
+P4-LLM-B,test,2173,0.0751,19005209088,5

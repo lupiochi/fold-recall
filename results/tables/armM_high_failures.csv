@@ -1,0 +1,4 @@
+model,requests,succeeded,refused,truncated,no_p_fold,cost_usd
+claude-fable-5-2,600,600,0,0,0,20.151776
+claude-opus-5-5,600,600,0,0,0,11.191968
+claude-sonnet-5-5,600,600,0,0,2,3.3949789999999997

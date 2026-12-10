@@ -1,0 +1,78 @@
+arm,which,scorer,labelling,subset,units,n_domains,n_pairs,n_units,mean,ci_low,ci_high,unit_q1,unit_median,unit_q3,ties,p_vs_chance,p_method,p_text,tested,note
+reference,-,esm2_pll,all,"all, registered units",unit,100,200,100,0.91,0.865,0.95,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,esm2_pll,all,"all, cluster units + cross-strata same protein (review)",unit_r97,100,200,97,0.9072164948453608,0.8608247422680413,0.9484536082474226,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,esm2_pll,all,"all, corrected units",unit_corrected,100,200,96,0.90625,0.859375,0.9479166666666666,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,esm2_pll,registered,natural,unit,50,100,50,0.91,0.85,0.96,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,registered strata
+reference,-,esm2_pll,registered,designed,unit,50,100,50,0.91,0.85,0.96,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,registered strata
+reference,-,esm2_pll,corrected,natural,unit_corrected,45,90,44,0.9090909090909091,0.8409090909090909,0.9659090909090909,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_pll,corrected,design,unit_corrected,44,88,44,0.9204545454545454,0.8522727272727273,0.9772727272727273,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_pll,corrected,natural_construct,unit_corrected,8,16,8,0.875,0.6875,1.0,0.875,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_pll,corrected,"natural_construct, v2 names only",unit_corrected,6,12,6,0.8333333333333334,0.6666666666666666,1.0,0.625,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_pll,corrected,design_pdb,unit_corrected,3,6,3,0.8333333333333334,0.5,1.0,0.75,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_pll,corrected,natural_construct + design_pdb,unit_corrected,11,22,11,0.8636363636363636,0.7272727272727273,1.0,0.75,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esmfold_plddt,all,"all, registered units",unit,100,200,100,0.915,0.87,0.955,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,esmfold_plddt,all,"all, cluster units + cross-strata same protein (review)",unit_r97,100,200,97,0.9149484536082474,0.8711340206185567,0.9536082474226805,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,esmfold_plddt,all,"all, corrected units",unit_corrected,100,200,96,0.9184027777777778,0.875,0.9583333333333334,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,esmfold_plddt,registered,natural,unit,50,100,50,0.93,0.88,0.97,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,registered strata
+reference,-,esmfold_plddt,registered,designed,unit,50,100,50,0.9,0.83,0.96,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,registered strata
+reference,-,esmfold_plddt,corrected,natural,unit_corrected,45,90,44,0.9375,0.8863636363636364,0.9772727272727273,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esmfold_plddt,corrected,design,unit_corrected,44,88,44,0.8977272727272727,0.8181818181818182,0.9659090909090909,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esmfold_plddt,corrected,natural_construct,unit_corrected,8,16,8,0.9375,0.8125,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esmfold_plddt,corrected,"natural_construct, v2 names only",unit_corrected,6,12,6,0.9166666666666666,0.75,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esmfold_plddt,corrected,design_pdb,unit_corrected,3,6,3,0.8333333333333334,0.5,1.0,0.75,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esmfold_plddt,corrected,natural_construct + design_pdb,unit_corrected,11,22,11,0.9090909090909091,0.7727272727272727,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,hydrophobic_moment,all,"all, registered units",unit,100,200,100,0.655,0.585,0.72,0.5,0.5,1.0,0,5.4999725001374995e-05,monte_carlo,5.5e-05,True,all pairs
+reference,-,hydrophobic_moment,all,"all, cluster units + cross-strata same protein (review)",unit_r97,100,200,97,0.6494845360824743,0.5824742268041238,0.7164948453608248,0.5,0.5,1.0,0,9.999950000249999e-05,monte_carlo,0.0001,True,all pairs
+reference,-,hydrophobic_moment,all,"all, corrected units",unit_corrected,100,200,96,0.6536458333333334,0.5859375,0.7213541666666666,0.5,0.5,1.0,0,4.4999775001124996e-05,monte_carlo,4.5e-05,True,all pairs
+reference,-,hydrophobic_moment,registered,natural,unit,50,100,50,0.66,0.57,0.75,0.5,0.5,1.0,0,0.0024799876000619996,monte_carlo,0.0025,True,registered strata
+reference,-,hydrophobic_moment,registered,designed,unit,50,100,50,0.65,0.55,0.75,0.5,0.5,1.0,0,0.010419947900260499,monte_carlo,0.010,True,registered strata
+reference,-,hydrophobic_moment,corrected,natural,unit_corrected,45,90,44,0.6534090909090909,0.5568181818181818,0.75,0.5,0.5,1.0,0,0.004494977525112374,monte_carlo,0.0045,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,hydrophobic_moment,corrected,design,unit_corrected,44,88,44,0.6363636363636364,0.5340909090909091,0.7386363636363636,0.5,0.5,1.0,0,0.028734856325718372,monte_carlo,0.029,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,hydrophobic_moment,corrected,natural_construct,unit_corrected,8,16,8,0.75,0.5,0.9375,0.5,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,hydrophobic_moment,corrected,"natural_construct, v2 names only",unit_corrected,6,12,6,0.75,0.4166666666666667,1.0,0.625,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,hydrophobic_moment,corrected,design_pdb,unit_corrected,3,6,3,0.8333333333333334,0.5,1.0,0.75,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,hydrophobic_moment,corrected,natural_construct + design_pdb,unit_corrected,11,22,11,0.7727272727272727,0.5454545454545454,0.9545454545454546,0.5,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_llr_wt,all,"all, registered units",unit,100,200,100,0.96,0.93,0.985,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,esm2_llr_wt,all,"all, cluster units + cross-strata same protein (review)",unit_r97,100,200,97,0.9587628865979382,0.9278350515463918,0.9845360824742269,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,esm2_llr_wt,all,"all, corrected units",unit_corrected,100,200,96,0.9583333333333334,0.9270833333333334,0.984375,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,esm2_llr_wt,registered,natural,unit,50,100,50,0.96,0.92,0.99,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,registered strata
+reference,-,esm2_llr_wt,registered,designed,unit,50,100,50,0.96,0.92,0.99,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,registered strata
+reference,-,esm2_llr_wt,corrected,natural,unit_corrected,45,90,44,0.9545454545454546,0.9090909090909091,0.9886363636363636,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_llr_wt,corrected,design,unit_corrected,44,88,44,0.9659090909090909,0.9204545454545454,1.0,1.0,1.0,1.0,0,4.9999750001249995e-06,monte_carlo,<=5e-6,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_llr_wt,corrected,natural_construct,unit_corrected,8,16,8,0.9375,0.8125,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_llr_wt,corrected,"natural_construct, v2 names only",unit_corrected,6,12,6,0.9166666666666666,0.75,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_llr_wt,corrected,design_pdb,unit_corrected,3,6,3,1.0,1.0,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,esm2_llr_wt,corrected,natural_construct + design_pdb,unit_corrected,11,22,11,0.9545454545454546,0.8636363636363636,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,blosum62,all,"all, registered units",unit,100,200,100,0.795,0.7425,0.845,0.5,1.0,1.0,30,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,blosum62,all,"all, cluster units + cross-strata same protein (review)",unit_r97,100,200,97,0.7951030927835051,0.740979381443299,0.845360824742268,0.5,1.0,1.0,30,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,blosum62,all,"all, corrected units",unit_corrected,100,200,96,0.79296875,0.7395833333333334,0.84375,0.5,1.0,1.0,30,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,blosum62,registered,natural,unit,50,100,50,0.76,0.685,0.835,0.5,0.75,1.0,18,4.9999750001249995e-06,monte_carlo,<=5e-6,True,registered strata
+reference,-,blosum62,registered,designed,unit,50,100,50,0.83,0.76,0.895,0.75,1.0,1.0,12,4.9999750001249995e-06,monte_carlo,<=5e-6,True,registered strata
+reference,-,blosum62,corrected,natural,unit_corrected,45,90,44,0.7556818181818182,0.6704545454545454,0.8352272727272727,0.5,0.875,1.0,15,4.9999750001249995e-06,monte_carlo,<=5e-6,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,blosum62,corrected,design,unit_corrected,44,88,44,0.8352272727272727,0.7613636363636364,0.9090909090909091,0.75,1.0,1.0,11,4.9999750001249995e-06,monte_carlo,<=5e-6,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,blosum62,corrected,natural_construct,unit_corrected,8,16,8,0.75,0.59375,0.90625,0.5,0.75,1.0,2,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,blosum62,corrected,"natural_construct, v2 names only",unit_corrected,6,12,6,0.7916666666666666,0.625,0.9583333333333334,0.5625,0.875,1.0,1,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,blosum62,corrected,design_pdb,unit_corrected,3,6,3,0.8333333333333334,0.75,1.0,0.75,0.75,0.875,2,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,blosum62,corrected,natural_construct + design_pdb,unit_corrected,11,22,11,0.7727272727272727,0.6590909090909091,0.8863636363636364,0.625,0.75,1.0,4,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,kd_delta,all,"all, registered units",unit,100,200,100,0.855,0.8025,0.9025,0.75,1.0,1.0,6,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,kd_delta,all,"all, cluster units + cross-strata same protein (review)",unit_r97,100,200,97,0.8556701030927835,0.8067010309278351,0.9020618556701031,0.75,1.0,1.0,6,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,kd_delta,all,"all, corrected units",unit_corrected,100,200,96,0.8541666666666666,0.8046875,0.9010416666666666,0.75,1.0,1.0,6,4.9999750001249995e-06,monte_carlo,<=5e-6,True,all pairs
+reference,-,kd_delta,registered,natural,unit,50,100,50,0.825,0.745,0.9,0.5625,1.0,1.0,3,4.9999750001249995e-06,monte_carlo,<=5e-6,True,registered strata
+reference,-,kd_delta,registered,designed,unit,50,100,50,0.885,0.825,0.94,1.0,1.0,1.0,3,4.9999750001249995e-06,monte_carlo,<=5e-6,True,registered strata
+reference,-,kd_delta,corrected,natural,unit_corrected,45,90,44,0.8011363636363636,0.7102272727272727,0.8863636363636364,0.5,1.0,1.0,3,4.9999750001249995e-06,monte_carlo,<=5e-6,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,kd_delta,corrected,design,unit_corrected,44,88,44,0.8693181818181818,0.8011363636363636,0.9318181818181818,0.75,1.0,1.0,3,4.9999750001249995e-06,monte_carlo,<=5e-6,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,kd_delta,corrected,natural_construct,unit_corrected,8,16,8,1.0,1.0,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,kd_delta,corrected,"natural_construct, v2 names only",unit_corrected,6,12,6,1.0,1.0,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,kd_delta,corrected,design_pdb,unit_corrected,3,6,3,1.0,1.0,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,kd_delta,corrected,natural_construct + design_pdb,unit_corrected,11,22,11,1.0,1.0,1.0,1.0,1.0,1.0,0,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,mut_identity,all,"all, registered units",unit,100,200,100,0.5,0.5,0.5,0.5,0.5,0.5,200,1.0,monte_carlo,1.000,True,all pairs
+reference,-,mut_identity,all,"all, cluster units + cross-strata same protein (review)",unit_r97,100,200,97,0.5,0.5,0.5,0.5,0.5,0.5,200,1.0,monte_carlo,1.000,True,all pairs
+reference,-,mut_identity,all,"all, corrected units",unit_corrected,100,200,96,0.5,0.5,0.5,0.5,0.5,0.5,200,1.0,monte_carlo,1.000,True,all pairs
+reference,-,mut_identity,registered,natural,unit,50,100,50,0.5,0.5,0.5,0.5,0.5,0.5,100,1.0,monte_carlo,1.000,True,registered strata
+reference,-,mut_identity,registered,designed,unit,50,100,50,0.5,0.5,0.5,0.5,0.5,0.5,100,1.0,monte_carlo,1.000,True,registered strata
+reference,-,mut_identity,corrected,natural,unit_corrected,45,90,44,0.5,0.5,0.5,0.5,0.5,0.5,90,1.0,monte_carlo,1.000,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,mut_identity,corrected,design,unit_corrected,44,88,44,0.5,0.5,0.5,0.5,0.5,0.5,88,1.0,monte_carlo,1.000,True,post hoc provenance strata (deviation 2026-12-08)
+reference,-,mut_identity,corrected,natural_construct,unit_corrected,8,16,8,0.5,0.5,0.5,0.5,0.5,0.5,16,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,mut_identity,corrected,"natural_construct, v2 names only",unit_corrected,6,12,6,0.5,0.5,0.5,0.5,0.5,0.5,12,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,mut_identity,corrected,design_pdb,unit_corrected,3,6,3,0.5,0.5,0.5,0.5,0.5,0.5,6,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)
+reference,-,mut_identity,corrected,natural_construct + design_pdb,unit_corrected,11,22,11,0.5,0.5,0.5,0.5,0.5,0.5,22,,,not tested (descriptive),False,post hoc provenance strata (deviation 2026-12-08)

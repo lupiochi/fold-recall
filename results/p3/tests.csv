@@ -1,0 +1,5 @@
+subset,test,n_chains,n_units,mean_a,mean_b,diff,ci_low,ci_high,p,p_holm,p_method
+all,U1 system - engine,2173,490,0.89002,0.86565,0.024368,0.014631,0.034996,5e-06,1e-05,monte_carlo
+all,U2 system - template-only,2173,490,0.89002,0.59058,0.29944,0.26618,0.33496,5e-06,1e-05,monte_carlo
+with_hit,U1 system - engine,1916,345,0.91029,0.87568,0.03461,0.02067,0.049374,5e-06,1e-05,monte_carlo
+with_hit,U2 system - template-only,1916,345,0.91029,0.84,0.070285,0.05754,0.083599,5e-06,1e-05,monte_carlo

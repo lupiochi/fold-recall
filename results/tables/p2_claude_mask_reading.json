@@ -1,0 +1,21 @@
+{
+ "counts": {
+  "masked_items": 768,
+  "answered": 768,
+  "truncated": 0,
+  "refused": 0,
+  "no_answer_row": 0,
+  "usable_p_fold": 768,
+  "cost_usd": 3.6327749999999996,
+  "mean_output_tokens": 839.4427083333334
+ },
+ "reading": {
+  "responds_to_the_substituted_residue": false,
+  "diff": -0.002534722222222209,
+  "ci_low": -0.022604166666666637,
+  "ci_high": 0.017222222222222233,
+  "p": 0.8028609856950715,
+  "n_units": 96,
+  "variants_without_D": 0
+ }
+}

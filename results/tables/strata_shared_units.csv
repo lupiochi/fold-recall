@@ -1,0 +1,10 @@
+unit_corrected,domain,split,registered_unit,registered_stratum,provenance,wt_cluster,n_domains_in_unit,cross_registered_strata,cross_split,shared_in_review_units,why
+c139,2RJV.pdb,test,c139,natural,natural,139,3,True,False,True,same protein as 1YRF.pdb (identity 0.97: both chicken villin headpiece (HP35 N68H inside HP67 H41Y); source-table clusters 139 and 97); same source-table cluster 139 as v2R14S|R16S_2L3X.pdb
+c139,1YRF.pdb,test,c97,natural,natural,97,3,True,False,False,same protein as 2RJV.pdb (identity 0.97: both chicken villin headpiece (HP35 N68H inside HP67 H41Y); source-table clusters 139 and 97)
+c139,v2R14S|R16S_2L3X.pdb,test,v2R14S|R16S_2L3X.pdb,designed,natural_construct,139,3,True,False,True,same source-table cluster 139 as 2RJV.pdb
+c16,3ZGK.pdb,test,c16,natural,natural,16,2,True,False,True,same source-table cluster 16 as v2_2LC2.pdb
+c16,v2_2LC2.pdb,test,v2_2LC2.pdb,designed,natural_construct,16,2,True,False,True,same source-table cluster 16 as 3ZGK.pdb
+c208,5UYO.pdb,test,c208,natural,design_pdb,208,2,True,False,True,same protein as HEEH_rd4_0097.pdb (identity 1.00: 5UYO (41 aa) is the first 41 residues of the design (43 aa))
+c208,HEEH_rd4_0097.pdb,test,HEEH_rd4_0097.pdb,designed,design,HEEH,2,True,False,True,same protein as 5UYO.pdb (identity 1.00: 5UYO (41 aa) is the first 41 residues of the design (43 aa))
+c71,2B88.pdb,dev,c71,natural,natural_construct,71,2,True,True,True,same source-table cluster 71 as v2_2M5A.pdb
+c71,v2_2M5A.pdb,test,v2_2M5A.pdb,designed,natural_construct,71,2,True,True,True,same source-table cluster 71 as 2B88.pdb

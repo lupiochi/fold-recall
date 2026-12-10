@@ -1,0 +1,108 @@
+{
+ "reading": {
+  "corrected": {
+   "units": "corrected",
+   "T1_F1_minus_untrained": {
+    "diff": 0.23697916666666666,
+    "p_holm": 2.9999850000749997e-05,
+    "holds": true
+   },
+   "T2_F1_minus_F0": {
+    "diff": 0.3151041666666667,
+    "p_holm": 1.4999925000374999e-05,
+    "holds": true
+   },
+   "T3_F3_minus_F1_related": {
+    "diff": 0.07777777777777778,
+    "p_holm": 0.09160454197729011,
+    "holds": false
+   },
+   "T4_masking_F1": {
+    "diff": 0.7284446595926793,
+    "p": 0.3988880055599722,
+    "holds": false
+   },
+   "F1_validation_exceeded_floor": true,
+   "training_teaches_reading_the_substitution": false,
+   "what_was_learned_is_not_the_substitution": false,
+   "F3_helps_on_the_related_pairs": false,
+   "trained_model_is_helped_by_relatives_of_the_test_proteins": false,
+   "F1_reported_as_not_learned": false
+  },
+  "registered": {
+   "units": "registered",
+   "T1_F1_minus_untrained": {
+    "diff": 0.245,
+    "p_holm": 1.4999925000374999e-05,
+    "holds": true
+   },
+   "T2_F1_minus_F0": {
+    "diff": 0.32,
+    "p_holm": 1.4999925000374999e-05,
+    "holds": true
+   },
+   "T3_F3_minus_F1_related": {
+    "diff": 0.07608695652173914,
+    "p_holm": 0.09187954060229699,
+    "holds": false
+   },
+   "T4_masking_F1": {
+    "diff": 0.7407477573938971,
+    "p": 0.3750731246343768,
+    "holds": false
+   },
+   "F1_validation_exceeded_floor": true,
+   "training_teaches_reading_the_substitution": false,
+   "what_was_learned_is_not_the_substitution": false,
+   "F3_helps_on_the_related_pairs": false,
+   "trained_model_is_helped_by_relatives_of_the_test_proteins": false,
+   "F1_reported_as_not_learned": false
+  }
+ },
+ "composition_reading": {
+  "corrected": {
+   "verdict": "not decided",
+   "above_chance_on_shuffles": true,
+   "delta_upper_below_zero": false,
+   "delta_lower_at_or_above_minus_margin": false,
+   "margin": 0.1
+  },
+  "registered": {
+   "verdict": "not decided",
+   "above_chance_on_shuffles": true,
+   "delta_upper_below_zero": false,
+   "delta_lower_at_or_above_minus_margin": false,
+   "margin": 0.1
+  }
+ },
+ "contrast": {
+  "corrected": {
+   "n_pairs_related": 92,
+   "n_pairs_other": 108,
+   "n_units_related": 45,
+   "n_units_other": 51,
+   "gain_related": 0.07777777777777778,
+   "gain_other": -0.031045751633986932,
+   "difference": 0.10882352941176471,
+   "ci_low": 0.0069419642857142866,
+   "ci_high": 0.2122604272205336,
+   "n_draws_discarded": 0,
+   "excludes_zero": true
+  },
+  "registered": {
+   "n_pairs_related": 92,
+   "n_pairs_other": 108,
+   "n_units_related": 46,
+   "n_units_other": 54,
+   "gain_related": 0.07608695652173914,
+   "gain_other": -0.027777777777777776,
+   "difference": 0.10386473429951691,
+   "ci_low": 0.0032007575757575756,
+   "ci_high": 0.20829331732693063,
+   "n_draws_discarded": 0,
+   "excludes_zero": true
+  }
+ },
+ "related_pairs": 92,
+ "related_domains": 46
+}

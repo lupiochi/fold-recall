@@ -1,0 +1,38 @@
+2026-12-09 10:05:07 <frontend>
+1. ANSWERS
+{
+ "masked_items": 768,
+ "answered": 768,
+ "truncated": 0,
+ "refused": 0,
+ "no_answer_row": 0,
+ "usable_p_fold": 768,
+ "cost_usd": 3.6327749999999996,
+ "mean_output_tokens": 839.4427083333334
+}
+
+2. REGISTERED MASKING TEST (positive = hiding the substituted residue raises harmful variants more; p_fold scale, two-sided sign-flip over units)
+            model      units  n_variants  n_missing  n_units_total  n_units  mean_D_broken  mean_D_tolerated    diff  ci_low  ci_high      p    p_method  units_positive  units_negative  tested
+claude-sonnet-5-5  corrected         192          0             96       96         0.0124            0.0149 -0.0025 -0.0226   0.0172 0.8029 monte_carlo              50              45    True
+claude-sonnet-5-5 registered         192          0             96       96         0.0124            0.0149 -0.0025 -0.0224   0.0170 0.8025 monte_carlo              50              45    True
+
+   reading (as registered): {"responds_to_the_substituted_residue": false, "diff": -0.002534722222222209, "ci_low": -0.022604166666666637, "ci_high": 0.017222222222222233, "p": 0.8028609856950715, "n_units": 96, "variants_without_D": 0}
+
+3. p_fold BY KIND AND BY WHICH RESIDUE WAS HIDDEN (descriptive)
+     kind which  n  mean  median
+   broken     p 96 0.554   0.550
+   broken    q1 96 0.549   0.550
+   broken    q2 96 0.533   0.550
+   broken    q3 96 0.542   0.550
+tolerated     p 96 0.571   0.575
+tolerated    q1 96 0.563   0.550
+tolerated    q2 96 0.540   0.550
+tolerated    q3 96 0.566   0.550
+
+4. THE SAME MODEL'S UNMASKED ANSWER TO THESE VARIANTS (arm L, replicate 1) AGAINST THE MASKED ONES (descriptive)
+     kind  n  unmasked  masked_substituted  masked_other
+   broken 96     0.586               0.554         0.541
+tolerated 96     0.613               0.571         0.556
+
+wrote $Q/runs/results/p2_claude_mask_*.csv and $Q/runs/results/p2_claude_mask_reading.json
+exit 0 2026-12-09 10:05:13

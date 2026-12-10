@@ -1,0 +1,19 @@
+{
+ "chain": "test00724",
+ "length": 126,
+ "rule": "Fixed in advance, not picked by eye: of the 339 test chains with no relative above 30% identity in the training pool, the 182 that are 60 to 150 residues long were sorted by the TM-score of P4-LLM (epoch 6); this is the 75th percentile (rank 137 of 182, nearest rank).",
+ "panels": [
+  "experimental",
+  "P4-LLM, real sequence",
+  "P4-LLM, residues shuffled"
+ ],
+ "tm": {
+  "real": 0.8693,
+  "shuffled": 0.1966
+ },
+ "tm_shuffled_vs_own_prediction": 0.2023,
+ "duration": 8.0,
+ "fps": 30,
+ "sequence": "SVKSEYAEAAAVGQEAVAVFNTMKAAFQNGDKEAVAQYLARLASLYTRHEELLNRILEKARREGNKEAVTLMNEFTATFQTGKSIFNAMVAAFKNGDDDSFESYLQALEKVTAKGETLADQIAKAL",
+ "note": "both predictions are the saved test predictions (no new inference); the shuffled panel is superposed by residue index"
+}

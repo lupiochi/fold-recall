@@ -1,0 +1,23 @@
+{
+ "features": [
+  "plddt",
+  "identity",
+  "coverage",
+  "log_evalue",
+  "length",
+  "resolved_share"
+ ],
+ "coef": [
+  -0.9475233447308546,
+  0.17430305133797677,
+  -0.7747155955743946,
+  0.009914445595025795,
+  0.10996808228322087,
+  0.9770295297089893
+ ],
+ "intercept": 0.41715727431481725,
+ "dropped": [],
+ "n_fit_chains": 233,
+ "validation_list_sha256_16": "e617bcfb22c67530",
+ "ties_on_test": 0
+}

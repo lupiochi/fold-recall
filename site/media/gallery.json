@@ -1,0 +1,48 @@
+{
+ "panels": [
+  "experimental",
+  "P4-LLM epoch 6"
+ ],
+ "split": "validation",
+ "items": [
+  {
+   "name": "q25",
+   "image": "gallery_q25.png",
+   "chain": "val00240",
+   "length": 68,
+   "tm": 0.444,
+   "tm_saved_csv": 0.4435,
+   "rank": 9,
+   "rank_index_0based": 8,
+   "n": 32,
+   "percentile": "25th",
+   "rule": "Fixed in advance, not picked by eye: of the 82 validation chains with no relative above 30% identity in the training pool, the 32 that are 60 to 150 residues long were sorted by the TM-score of P4-LLM (epoch 6); this is the 25th percentile (rank 9 of 32, nearest rank)."
+  },
+  {
+   "name": "q50",
+   "image": "gallery_q50.png",
+   "chain": "val00182",
+   "length": 126,
+   "tm": 0.6126,
+   "tm_saved_csv": 0.6122,
+   "rank": 17,
+   "rank_index_0based": 16,
+   "n": 32,
+   "percentile": "50th",
+   "rule": "Fixed in advance, not picked by eye: of the 82 validation chains with no relative above 30% identity in the training pool, the 32 that are 60 to 150 residues long were sorted by the TM-score of P4-LLM (epoch 6); this is the 50th percentile (rank 17 of 32, nearest rank)."
+  },
+  {
+   "name": "q75",
+   "image": "gallery_q75.png",
+   "chain": "val00112",
+   "length": 84,
+   "tm": 0.7118,
+   "tm_saved_csv": 0.7121,
+   "rank": 24,
+   "rank_index_0based": 23,
+   "n": 32,
+   "percentile": "75th",
+   "rule": "Fixed in advance, not picked by eye: of the 82 validation chains with no relative above 30% identity in the training pool, the 32 that are 60 to 150 residues long were sorted by the TM-score of P4-LLM (epoch 6); this is the 75th percentile (rank 24 of 32, nearest rank)."
+  }
+ ]
+}

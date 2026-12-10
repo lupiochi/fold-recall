@@ -1,0 +1,35 @@
+fold-recall service demo: the real FastAPI app, a replayed model behind /judge (no API call)
+
+GET /health
+  -> HTTP 200 {"status": "ok", "cache": {"available": true, "sequences": 198}, "live": false, "judge": {"enabled": true, "mode_available": ["direct", "agent"]}, "requests": {"total": 0, "errors": 0}}
+
+GET /tools
+  -> the two tools and their JSON schemas: ['plm_profile', 'fold_confidence']
+
+POST /profile (a sequence in the demo table)
+  -> HTTP 200; ESM-2 mean log-likelihood -1.279, ESMFold mean pLDDT 86.3
+
+POST /profile with an invalid sequence
+  -> HTTP 422 {"error": {"code": "invalid_request", "message": "the request does not match the schema", "details": [{"loc": ["body", "sequence"], "msg": "String should have at least 20 characters", "type": "string_too_short"}]}}
+
+POST /judge without a token
+  -> HTTP 401 {"error": {"code": "unauthorized", "message": "this endpoint needs the header 'Authorization: Bearer <token>'", "details": []}}
+
+POST /judge with a wrong token
+  -> HTTP 401 {"error": {"code": "unauthorized", "message": "this endpoint needs the header 'Authorization: Bearer <token>'", "details": []}}
+
+POST /judge (agent mode, the broken variant)
+  -> HTTP 200 {"mode": "agent", "model": "claude-opus-5-5", "p_fold": 0.25, "p_fold_ok": true, "turns": 2, "stop": "final", "cost_usd": 0.058336, "spent_total_usd": 0.058336, "problems": ["contact 13 has i and j only 7 apart (minimum 12): [24, 31, 0.3] (dropped)", "contact 17 has i and j only 11 apart (minimum 12): [34, 45, 0.3] (dropped)", "contact 22 has i and j only 11 apart (minimum 12): [13, 24, 0.3] (dropped)", "contact 25 has i and j only 6 apart (minimum 12): [52, 58, 0.2] (dropped)"]}
+  tool calls the model made: [('fold_confidence', 'ok'), ('plm_profile', 'ok')]
+
+POST /judge (agent mode, the tolerated variant)
+  -> HTTP 200 {"mode": "agent", "model": "claude-opus-5-5", "p_fold": 0.85, "p_fold_ok": true, "turns": 2, "stop": "final", "cost_usd": 0.06286800000000001, "spent_total_usd": 0.12120399999999999, "problems": ["contact 11 has i and j only 10 apart (minimum 12): [21, 31, 0.45] (dropped)", "contact 12 has i and j only 7 apart (minimum 12): [24, 31, 0.45] (dropped)", "contact 16 has i and j only 11 apart (minimum 12): [34, 45, 0.45] (dropped)"]}
+  tool calls the model made: [('fold_confidence', 'ok')]
+
+POST /judge for a sequence nobody recorded (the replay refuses)
+  -> HTTP 200 {"mode": "agent", "model": "claude-opus-5-5", "p_fold": null, "p_fold_ok": false, "turns": 1, "stop": "error", "cost_usd": 0.0, "spent_total_usd": 0.497324, "problems": ["the episode ended on an error (ReplayMismatch)", "a call's bill is unknown, so its worst case ($0.3761) was charged to the server ledger"]}
+
+GET /health again (the ledger and request counter moved)
+  -> HTTP 200 {"status": "ok", "cache": {"available": true, "sequences": 198}, "live": false, "judge": {"enabled": true, "mode_available": ["direct", "agent"]}, "requests": {"total": 9, "errors": 3}}
+
+No API call was made.

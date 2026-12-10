@@ -1,0 +1,6 @@
+arm,mode,split,folder,run_dir_name,epoch_of_files,epoch_declared,epoch_selected,checked
+P4-LLM,real,test,$E/fold-recall/p4/pred/P4-LLM,P4-LLM,6,6,6,True
+P4-LLM,shufseq,test,$E/fold-recall/p4/pred/P4-LLM,P4-LLM,6,6,6,True
+P4-LLM-R,real,test,$E/fold-recall/p4/pred/P4-LLM-R,P4-LLM-R,6,6,6,True
+P4-SCR,real,test,$E/fold-recall/p4/pred/P4-SCR-lr1e-4,P4-SCR-lr1e-4,6,6,6,True
+P4-LLM-B,real,test,$E/fold-recall/p4/pred/P4-LLM-B_sel,P4-LLM-B,5,5,5,True

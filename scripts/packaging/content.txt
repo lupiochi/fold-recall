@@ -1,0 +1,52 @@
+## Question and design {#question}
+
+A language model that scores well on a protein question may be reading the sequence. It may also be recalling a protein, or a close relative, that it saw in training. This report asks one question: what does the language model add that a cheaper thing does not? The main test builds a folding model on an LLM (LMFold, part 4) and changes one thing at a time. There are three controls. First, the same network with random initial weights replaces the text-pretrained LLM. Second, a 12-layer trunk trained from scratch replaces the LLM on the same ESM-2 vectors. Third, the residues are shuffled at prediction time, which asks whether the model reads residue order. Every test was registered, with its statistic and its reading rule, before its result existed. Parts 1 to 3 are earlier tests of the same question and are summarised in one section below.
+
+## Model and data {#model}
+
+LMFold follows the strategy of RumiFold [@rumifold], rebuilt with open components. Only the sequence enters: no alignment, no template, no retrieved structure. Each residue is embedded by the frozen last layer of ESM-2 650M [@lin2023]. A bridge turns that vector into the input embedding of OLMo-2-1124-7B [@olmo2]. The LLM is read bidirectionally, in two passes, and is frozen except for LoRA [@lora] of rank 64. A linear head gives nine numbers per residue, which place N, CA and C. The loss is frame-aligned point error [@jumper2021] plus a bond term and a clash term. {{trainable}} parameters are trained, for 6 epochs ({{steps}} steps), one seed per arm. Training uses {{train_chains}} chains of 30 to 256 residues: {{pdb_train}} PDB chains and {{afdb_train}} AlphaFold Database chains [@afdb].
+
+[[DIAGRAM:lmfold]]
+
+The split is by release date. The test set has {{n_all_chains}} chains released from 2025-01-01, scored once per arm, as registered. The headline subset, "le30", has {{n_le30_chains}} chains in {{n_le30_units}} units. Its chains have no detectable training relative above 30% identity (MMseqs2 [@mmseqs2], E at most 1e-3). This is "no detectable relative", not "a new fold". The metric is full-length C-alpha TM-score [@tmscore]. The unit of every interval and test is the 30%-identity cluster: bootstrap over units for intervals, sign-flip over units for tests.
+
+## Results {#results}
+
+[[REF:main]] and [[REF:pairs]] give the le30 results. The pretrained model scores {{llm}} {{llm_ci}}. It is above the same network with random initial weights by {{p1}} {{p1_ci}} TM, {{p1_rel}} relative: consistent but modest, from one seed per arm. It is above the from-scratch trunk on the same vectors by {{p2}} {{p2_ci}}, {{p2_rel}} relative. Shuffling the residues drops TM from {{p3_a}} to {{p3_b}}, so the model reads the sequence. The strict subset ({{n_str_chains}} chains, {{n_str_units}} units) gives the same three readings.
+
+[[TABLE:main]]
+
+[[TABLE:pairs]]
+
+LMFold is far below ESMFold. On le30 the paired difference is {{gap_esmf}} {{gap_esmf_ci}} TM ({{llm}} against {{esmf}}); on all {{n_all_chains}} test chains it is {{allgap_esmf}} ({{allp}} against {{allesm}}). This is a controlled comparison of trunks, not a competitive folding model.
+
+The lead of the pretrained model over the random-initialised one falls during training. On the {{val_le30}} le30 validation chains it is {{vg1}} at epoch 1 and {{vg6}} at epoch 6 ([[REF:gap]]). Whether it closes with longer training is not known: a 12-epoch extension was registered after the curves had been seen, and was withdrawn before it started. A 3x larger AFDB pool at equal compute changed nothing detectable ({{bvl}} {{bvl_ci}}, p {{bvl_p}}): not decided.
+
+[[FIG:gap]]
+
+## Context from parts 1 to 3 {#context}
+
+Parts 1 and 2 ask Claude models and an open model to separate a broken protein variant from a tolerated one in matched pairs of stability measurements [@tsuboyama2023]. Without the wild type, three Claude models rank the tolerated variant first in {{cl_lo}} to {{cl_hi}} of {{pairs}} pairs ({{units1}} units; chance 0.50), against {{esm2}} for ESM-2 650M. Told the wild type and the substitution, they reach {{w_lo}} to {{w_hi}}. Part 3 reads structure prediction as recall. {{share_ge90}} of the test chains have a training relative at 90% identity or more. A copy of the best relative, with no learning, scores {{tmpl_ge90}} on those chains and {{tmpl}} on le30. A mean score over a test set therefore depends strongly on how many chains have a relative. This is why part 4 gets only the sequence.
+
+## Limits {#limits}
+
+- **Far below ESMFold.** {{llm}} against {{esmf}} on le30 ({{gap_esmf}} TM). No claim is made against ESMFold or any other folding model. The numbers are not comparable with those of RumiFold, which trains on about {{rumi_chains}} assemblies.
+- **One seed per arm.** The intervals are over test units, not training runs. The seed spread is unknown, so the {{p1_rel}} gap could be larger or smaller.
+- **The lead is still shrinking at epoch 6** and is unknown beyond it. The 12-epoch extension (Amendment 8) was withdrawn; nothing was run.
+- **The no-LLM head.** An ESM-2 head without the LLM, from part 3, reaches {{head}} {{head_ci}} on le30, against {{llm}} for the LLM trunk. This is descriptive: a different training recipe, not a registered test.
+- **Larger pool: not decided.** The registered tests are on P4-LLM.
+- **Small budget, one recipe.** {{train_chains}} chains, 6 epochs, a recipe fixed in advance (only the learning rate of the scratch trunk was chosen, on validation).
+- **Scope.** Chains are 30 to 256 residues from X-ray monomers; the head places backbone atoms only. "le30" means no detectable relative at E of 1e-3, which misses some remote homologues.
+- **Parts 1 and 2.** One dataset, one prompt wording, three Claude models, one replicate per item. Family-level homology is not merged, so intervals are somewhat optimistic. The wild types are public and may be in the models' training data: recall is quantified, not excluded. The part-2 model saw {{f_pairs}} pairs from a small pool.
+- **Negative or not decided, as registered.** Without the wild type the Claude models are well below ESM-2 and a burial rule. Part 2: the masking test of whether the trained model reads the changed residue is null (p {{f_mask_p}}; Claude {{c_mask_p}}), the composition control is not decided, and a rule with no model matches or beats the trained model. Analysis SC (do stated structures help?): the registered primary is not decided for all three models. Part 3: an LLM agent does not decide better than a fitted router, and the substitution test on structure engines is not decided.
+- **Registered and not run, or withdrawn.** Analysis SC6 (replication) was not run. Amendment 7 (a "fold notes" arm) was cancelled before any training. An earlier dynamics-head idea for part 4 was withdrawn before use.
+- **Disclosed deviations.** The P4-LLM-B stop rule was judged after epoch 1 instead of epoch 2. One code freeze was rebuilt after a file-name bug, before any model was scored. A bug in `p4_analyze.py` that left one reference arm unread was fixed before the single test run. Three arms ran from an older code freeze than the analysis code. Details are in `PROTOCOL.md`.
+- **Cost and engineering.** Peak memory at prediction ({{mem_scr}} GB for the scratch trunk, {{mem_llm}} GB for the LLM arms) is indicative only. The engineering in the repository is not a result of this report. Its {{ci_passed}} unit tests pass on GitHub CI under Python 3.11, 3.12 and 3.14, and the container image builds there; this checks the code, not the science. Raw model responses are not released.
+
+## Related work {#related}
+
+RumiFold [@rumifold] trains an LLM to fold from the sequence with a frozen protein encoder, LoRA, two bidirectional passes and a linear frame head. It reports a text-pretraining control in which the pretrained model helps while the base is frozen. LMFold takes its recipe from that paper, not its model or numbers: the encoder, LLM, data and compute differ. Wu et al. [@wu2025] study whether retrieval or an LLM carries text-based protein understanding, which supports the recall theme. NanoFold [@nanofold] is a benchmark for structure models trained from scratch on a fixed set with alignments; LMFold uses a pretrained encoder and LLM and no alignment, so it cannot be entered as built.
+
+## Where the rest is {#rest}
+
+The engineering around the question (an agent, MCP tools, retrieval and a small HTTP service) is in the repository and on the project page; it is not a result of this report. The registered protocol, with its amendments, deviations and frozen-code hashes, is `PROTOCOL.md`. Every number of the page is traced to a file and row in `site/NUMBERS.md`. The code is under the MIT licence; the report and the page are under CC BY 4.0 (files `LICENSE` and `LICENSE-docs.md`).

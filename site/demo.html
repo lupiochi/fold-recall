@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fold-recall</title>
+<meta name="description" content="A registered test of whether language models notice a broken protein sequence or answer from a recalled wild type, with a small agent that can call protein-model tools.">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+<nav class="rail" aria-label="Sections">
+  <a class="mark" href="#top">fold-recall</a>
+  <ol>
+    <li><a href="#pair"><span class="n">1</span>One pair</a></li>
+    <li><a href="#agent"><span class="n">2</span>The agent</a></li>
+    <li><a href="#accuracy"><span class="n">3</span>Accuracy</a></li>
+    <li><a href="#rests"><span class="n">4</span>What it rests on</a></li>
+    <li><a href="#recall"><span class="n">5</span>Recall</a></li>
+    <li><a href="#told"><span class="n">6</span>Told what changed</a></li>
+    <li><a href="#tools"><span class="n">7</span>With tools</a></li>
+    <li><a href="#open"><span class="n">8</span>Open models</a></li>
+    <li><a href="#trained"><span class="n">9</span>Training a model</a></li>
+    <li><a href="#limits"><span class="n">10</span>Limits</a></li>
+    <li><a href="#run"><span class="n">11</span>Run it</a></li>
+  </ol>
+</nav>
+
+<main id="top">
+
+<header class="head">
+  <h1>Do language models notice that a protein sequence is broken, or do they answer from the wild type they remember?</h1>
+  <p class="lede">Claims that general-purpose language models can fold proteins have met an objection: the models may only recall proteins they have seen. A recalled answer does not change when the sequence is changed in a way that matters. This project tests that on 200 matched pairs of measured point mutations, with three Claude models and a protocol registered before any test item was sent. It also builds a small agent that may call protein-model tools.</p>
+  <p class="links">
+    <a data-path="README.md">Repository</a>
+    <a data-path="PROTOCOL.md">Protocol</a>
+    <a data-path="REVIEW.md">Independent review</a>
+    <a data-path="docs/REPRODUCE.md">Reproduce</a>
+  </p>
+  <noscript><p class="note">The figures on this page are drawn with JavaScript. Every number in them is in the tables under results/tables in the repository.</p></noscript>
+</header>
+
+<section id="pair" aria-labelledby="h-pair">
+  <h2 id="h-pair"><span class="n">1</span>One pair</h2>
+  <p>Take 1R69, a 61-residue helix-turn-helix domain. Two variants of it put an aspartate where something else was. At position 49 the domain unfolds. At position 32 it stays as stable as the wild type. A test item is such a pair. The model sees one sequence per call and says how likely that sequence is to fold stably. It scores 1 if it rates the tolerated variant above the broken one, 0.5 for a tie, 0 otherwise.</p>
+  <p>Inserting the same amino acid in both variants removes the shortcut that proline is bad: a rule that looks only at what was inserted scores exactly 0.5, by construction.</p>
+
+  <div class="wide">
+    <div class="seg" role="group" aria-label="Variant shown">
+      <button type="button" id="pick-broken" data-variant="broken" aria-pressed="true">A49D <em>broken</em></button>
+      <button type="button" id="pick-tolerated" data-variant="tolerated" aria-pressed="false">E32D <em>tolerated</em></button>
+    </div>
+    <p class="meta" id="pair-meta"></p>
+    <div id="seq" class="seq" aria-label="Sequence shaded by ESM-2 log-probability"></div>
+    <output id="res-readout" class="readout" aria-live="polite"></output>
+    <p class="key">Darker residue: ESM-2 finds it less likely given the rest of the sequence. The substituted residue is ringed. Hover or focus a residue to read its values.</p>
+
+    <div id="profiles" class="profiles"></div>
+    <p class="cap">ESM-2 650M log-probability (natural log) of the residue present at each position, each position hidden in turn. Same scale in both rows. Values from the tool table used by the agent below; in the recorded run the model asked for this profile for the broken variant only.</p>
+  </div>
+</section>
+
+<section id="agent" aria-labelledby="h-agent">
+  <h2 id="h-agent"><span class="n">2</span>What the agent does with it</h2>
+  <p>A LangGraph agent lets the model call two tools over MCP: <code>plm_profile</code> (the ESM-2 profile above) and <code>fold_confidence</code> (ESMFold pLDDT). The tools answer only for the sequence in front of the model, from a precomputed table, because answering for an edited sequence would reveal which sequences are benchmark items. Below is a recorded run of Claude Opus 5.5 on the variant selected above. It was replayed through the real agent, tool server, parser and budget guard.</p>
+  <div class="wide">
+    <div class="trace-bar">
+      <button type="button" id="replay" class="plain">Replay step by step</button>
+      <span class="meta" id="trace-cost"></span>
+    </div>
+    <ol id="trace" class="trace"></ol>
+    <p id="pair-verdict" class="verdict"></p>
+  </div>
+  <p class="aside">On the broken variant the model names the family, reads the tool's −11.9 for D49, and writes that this spot in helix 4 normally holds a buried hydrophobic residue, so D49 is probably the introduced mutation. That is recall of the family plus a protein-model score, and it works on this pair. One pair says nothing about accuracy: it is a development item, kept for the demo.</p>
+</section>
+
+<section id="accuracy" aria-labelledby="h-acc">
+  <h2 id="h-acc"><span class="n">3</span>Above chance, well below a protein language model</h2>
+  <p>Pair accuracy is the share of pairs where the tolerated variant is rated above the broken one, ties counting half. Chance is 0.5. Intervals are 95% and resample homology-cluster units 10,000 times. The three model rows sit above chance in the registered analysis (Holm-corrected randomisation tests). The grey rows are reference methods on the same pairs; the first two see only the variant sequence, as the models do.</p>
+  <div class="wide">
+    <div class="seg" id="acc-toggle" role="group" aria-label="Domains shown"></div>
+    <div id="acc-chart" class="chart"></div>
+    <details class="tablebox"><summary>Show as a table</summary><div class="scroll" id="acc-table"></div></details>
+    <p class="cap">Filled: effort high. Open: effort low. The registered split by name (50 "natural", 50 "designed") does not match provenance. Checked against the PDB, the 100 test domains are 45 natural proteins, 44 de novo designs, 8 engineered constructs of natural proteins and 3 PDB entries of designs. The Natural and De novo views use that corrected split and leave the 11 mixed entries out; nothing was tested between them.</p>
+  </div>
+  <ul class="plain-list">
+    <li><strong>Thinking longer does not help.</strong> High and low effort differ by less than the noise for every model.</li>
+    <li><strong>A single answer is noisy.</strong> Asked the same question twice, a model gives the same pair outcome on 45 to 61 percent of pairs. The mean of all six Claude answers per item (three models, two effort levels) reaches 0.865 [0.813, 0.913].</li>
+    <li><strong>The answers add something ESM-2 lacks, a little.</strong> ESM-2 alone scores 0.910, ESM-2 plus that six-answer mean 0.960. The effect is about 10 pairs, so it is a lead and not a result.</li>
+  </ul>
+</section>
+
+<section id="rests" aria-labelledby="h-rests">
+  <h2 id="h-rests"><span class="n">4</span>The benchmark is almost solved by burial</h2>
+  <p>Three checks on the existing answers, none of them registered, all marked exploratory in the protocol. They ask what the score can rest on. Each row is scored on the same 200 pairs, with intervals over 96 homology units.</p>
+  <div class="wide"><div class="scroll"><table id="rules-table" class="data"></table></div></div>
+  <ul class="plain-list">
+    <li><strong>Burial.</strong> A rule that reads the wild-type structure and calls the more buried of the two mutated positions the broken one scores 0.94, level with ESM-2. The models' accuracy does not rise with the size of the burial gap, and on the 11 pairs where the burial rule is wrong they are not worse (0.59 to 0.91, too few pairs to say more). Their answers are not a burial heuristic. What they rest on is not separated by these data.</li>
+    <li><strong>A small positional shortcut.</strong> A rule that uses only where the substitution sits and the hydropathy of its six neighbours, with its direction learned on the other domains, scores 0.62. That is level with Opus and Sonnet and below Fable. It learns from this benchmark's labels, which the models never saw.</li>
+    <li><strong>Stability.</strong> The Claude answer sets are better on domains whose wild type is more stable (Fable 5.2 high +0.20, Sonnet 5.5 high +0.22, top third minus bottom third) and ESM-2 is not. On unchanged wild types no model ranks the domains by their measured stability.</li>
+  </ul>
+</section>
+
+<section id="recall" aria-labelledby="h-recall">
+  <h2 id="h-recall"><span class="n">5</span>Recall cannot be excluded, and the design does not try</h2>
+  <p>The wild types are public (PDB, design sets), so a model may remember them and use that to spot the substitution. That is the recall hypothesis itself. The test measures how much of the performance could rest on it.</p>
+  <ul class="plain-list">
+    <li><strong>Visible footprint.</strong> An explicit substitution such as "E32D" appears in 0.5 to 4.5 percent of answers. When it does, the model names the true mutation in 75 to 100 percent of cases, against about 2 percent by chance. The same models also assert a substitution on 1 to 3 percent of unchanged wild types, always with the wrong original residue. Hidden reasoning is not visible, so quieter use of memory is not excluded.</li>
+    <li><strong>Naming the protein.</strong> In a separate probe the models name the correct PDB entry for 26 (Fable 5.2), 11 (Opus 5.5) and 2 (Sonnet 5.5) of the 58 test domains that have one. Accuracy on recognised versus other domains does not differ significantly (Fable 0.81 against 0.70, p 0.21; Opus 0.66 against 0.63, p 0.88). With these numbers that reads as "cannot tell".</li>
+    <li><strong>Structure answers look like the wild type's.</strong> Secondary structure (Q3 0.81 to 0.87) and long-range contacts (precision at L/5 0.32 to 0.52 against 0.07 at random) are good for wild types and barely differ between broken and tolerated variants.</li>
+  </ul>
+</section>
+
+<section id="told" aria-labelledby="h-told">
+  <h2 id="h-told"><span class="n">6</span>Told what changed, the models get it right</h2>
+  <p>The same three models, the same 400 variants and the same question, with one paragraph added: the wild-type sequence, and the substitution named, for example "residue 32 is E in the wild type and D in the sequence above". Nothing about stability or the outcome is added. This arm was registered before any of its answers existed and is compared pair by pair with the same model shown the variant alone (effort low).</p>
+  <div class="wide"><div class="scroll"><table id="told-table" class="data"></table></div></div>
+  <p>Every model gains, and with the change pointed out they draw level with the methods that are given the same wild type or the structure. So the models know what a substitution does once they are told which one it is. What they miss on their own is noticing which residue changed, and whatever they remember about these proteins, they rarely use it to find out.</p>
+  <p class="aside">The arm cannot separate being told the position from being shown the wild type, because both are given at once. 1,200 of 1,200 requests were answered, with no refusal and no truncated answer.</p>
+</section>
+
+<section id="tools" aria-labelledby="h-tools">
+  <h2 id="h-tools"><span class="n">7</span>With protein-model tools</h2>
+  <p>On a 40-pair subset (20 domains), the same Opus 5.5 with the two tools scores much higher than without them. The tools are used and do the work, which does not show that the model has learned to fold proteins.</p>
+  <div class="wide"><div class="scroll"><table id="tool-table" class="data"></table></div></div>
+  <p class="aside">Sonnet 5.5 called a tool on 1 of 80 items and did not change. One replicate per item, a small subset, and only one model used the tools.</p>
+</section>
+
+<section id="open" aria-labelledby="h-open">
+  <h2 id="h-open"><span class="n">8</span>Open-weight models: near chance alone, and little moved by outside information</h2>
+  <p>The same question put to nine open-weight models, read from their weights and not from text they write: the probability of "Yes" against "No" after the question, and the likelihood the model gives the sequence itself. Scores are computed in 32-bit floats, because 16-bit rounding reversed within-domain comparisons in a numerics check. These arms were registered before they ran, and they used no API credit.</p>
+  <div class="wide"><div class="scroll"><table id="open-table" class="data"></table></div></div>
+  <p>Every model is close to chance on both read-outs, and none comes near the rules that see the structure or the wild type. The likelihood tells a real protein from its own shuffle for several models, and the yes/no answer does not for any. † Yes and No together hold less than half of the next-token probability on most variants, so the model mostly wants to say something else and that accuracy is shown, not read.</p>
+  <p>Retrieval was tested as an experiment. Qwen3-8B was fixed in advance as the model for the four tests below, each adding one thing to the question and compared with the question alone on the same pairs (Holm over the four).</p>
+  <div class="wide"><div class="scroll"><table id="ladder-table" class="data"></table></div></div>
+  <p>None of the three statements fixed in advance is shown for this model: that related sequences help, that finding the parent helps, and that being told what changed helps. Unrelated rows lower the accuracy as much as related ones, so the fall at the highest cap is not something retrieval does. Handing over the wild type is a different matter for other models, shown here without a test.</p>
+  <div class="wide"><div class="scroll"><table id="wild-open-table" class="data"></table></div></div>
+  <p class="aside">Only some models follow the wild type once it is given, and the larger OLMo-2 model does not, so it is not size alone. None comes near the Claude models given the same paragraph. One run per model, Qwen3-8B the only model with registered tests, and retrieval has relatives only for natural proteins.</p>
+</section>
+
+<section id="trained" aria-labelledby="h-trained">
+  <h2 id="h-trained"><span class="n">9</span>Training an open model on matched pairs</h2>
+  <p>The last step goes from testing models to training one. OLMo 2 7B is fitted with small LoRA adapters on pairs of variants of the same domain with the same new amino acid, one measured to unfold and one tolerated, and sees the variant sequence only, as at test. The training domains are kept out of the benchmark by sequence alignment, because the usual identity rule cannot be used at this length. F0 is the same run with the labels of every pair swapped at random, so it cannot teach the substitution. F3 trains on a wider pool that includes relatives of some test proteins. Each arm was run once, and the rules for reading the result were fixed before any run.</p>
+  <div class="wide"><div class="scroll"><table id="part2-table" class="data"></table></div></div>
+  <p>Training lifts the model from chance to well above it on proteins it has not seen, and the scrambled-label control does not move, so what helps is what the pairs teach and not what the sequences do by themselves.</p>
+  <div class="wide"><div class="scroll"><table id="part2-tests" class="data"></table></div></div>
+  <p>The test that would show the model reads the changed residue is the masking row: replace that residue by an unknown one and the score of a harmful variant should rise more than the score of a harmless one. It does not, with an interval that is wide, and the same test run once on Claude Sonnet 5.5 gives the same answer: the gap between harmful and harmless variants in its stated probabilities is still there when the changed residue is hidden, and the interval excludes a contrast as large as the whole gap (0.028 unmasked). A rule that only adds up the hydropathy of the variant, with no model, does at least as well as the trained models and agrees with them on most pairs, so what was learned is most likely a composition cue. That rule was added after the first results and is exploratory. Relatives of the test proteins in the training pool are not shown to help.</p>
+  <div class="wide"><div class="scroll"><table id="part2-shuffle" class="data"></table></div></div>
+  <p>The composition account was then tested on the models. Each test variant was shuffled three times, which keeps its composition and destroys the order of the residues, and the three scores were averaged. F1 keeps most of its accuracy while the untrained model and the scrambled-label control stay at chance, so most of what it learned does not depend on the order. The rule fixed in advance returns "not decided" and not "composition suffices", because the lower end of the change falls 0.009 short of the margin chosen beforehand. A single shuffled sequence scores lower than the average of three (0.59 to 0.67 for F1), so the score still depends on the order as noise.</p>
+  <p class="aside">One run per arm, 22 training domains for F1, one answer per masked prompt for Claude, and a shuffled sequence is not a protein, so a fall in accuracy could also come from an unnatural input.</p>
+</section>
+
+<section id="limits" aria-labelledby="h-limits">
+  <h2 id="h-limits"><span class="n">10</span>Limits</h2>
+  <ul class="plain-list">
+    <li>One dataset (proteolysis stability of small domains), one prompt wording, three models, one replicate per item in the main arms.</li>
+    <li>The matched-pair design tests whether a model separates a broken from a tolerated variant of one domain. It does not test folding from scratch.</li>
+    <li>Units are homology clusters from the source table. Family-level homology (five SH3 domains, chromodomains, CUE and WW domains) is not merged, so the intervals are somewhat optimistic.</li>
+    <li>An independent review found that the registered strata were names and not provenance. The correction was made on the analysis side and logged as a deviation, with both splits reported side by side.</li>
+  </ul>
+</section>
+
+<section id="run" aria-labelledby="h-run">
+  <h2 id="h-run"><span class="n">11</span>Run it</h2>
+  <p>The demo needs no API key, no credit and no GPU. The model replies are recordings of a real run. The agent, the tool server, the tool numbers, the parser, the budget guard and the service are the real code.</p>
+<pre class="code"><code>pip install -e ".[agent]"        # Python 3.11 or later
+python demo/run_demo.py          # the agent over a real MCP tool server
+python demo/service_demo.py      # the FastAPI service, /judge included</code></pre>
+  <p>The registered protocol, the hashes of the frozen files, a unit-test suite that needs no network, key or GPU, and the exact commands that produced every table are in the repository.</p>
+  <figure class="wide plate">
+    <img src="img/fig_architecture.png" alt="Architecture: a request enters the FastAPI service or the runner, passes the LangGraph agent (guard, model, tools, finalize), which calls the MCP tool server over stdio; the tool server reads the precomputed ESM-2 and ESMFold table." width="1271" height="687">
+  </figure>
+  <p class="links">
+    <a data-path="demo/DEMO.md">Demo notes</a>
+    <a data-path="docs/REPRODUCE.md">Reproduce</a>
+    <a data-path="src/foldrecall/">Source</a>
+  </p>
+</section>
+
+<footer class="foot">
+  <p>Stability data: Tsuboyama et al. 2023, mega-scale measurements of protein stability. Every number in the figures is read from the result tables of the repository by <code>steps/make_site_data.py</code>. This page loads nothing from other sites and sets no cookies. <a href="index.html">Back to the project page.</a></p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>

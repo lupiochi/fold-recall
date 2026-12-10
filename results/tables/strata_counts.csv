@@ -1,0 +1,41 @@
+subset,labelling,stratum,n_domains,n_pairs,n_units
+test,registered,natural,50,100,50
+test,registered,designed,50,100,50
+test,corrected,natural,45,90,44
+test,corrected,natural_construct,8,16,8
+test,corrected,design_pdb,3,6,3
+test,corrected,design,44,88,44
+test,all,registered units,100,200,100
+test,all,numeric cluster for every domain,100,200,98
+test,all,+ cross-strata same protein (review),100,200,97
+test,all,corrected units,100,200,96
+dev,registered,natural,4,8,4
+dev,registered,designed,4,8,4
+dev,corrected,natural,3,6,3
+dev,corrected,natural_construct,3,6,3
+dev,corrected,design_pdb,0,0,0
+dev,corrected,design,2,4,2
+dev,all,registered units,8,16,8
+dev,all,numeric cluster for every domain,8,16,8
+dev,all,+ cross-strata same protein (review),8,16,8
+dev,all,corrected units,8,16,8
+tool_arm,registered,natural,7,14,7
+tool_arm,registered,designed,13,26,13
+tool_arm,corrected,natural,6,12,6
+tool_arm,corrected,natural_construct,4,8,4
+tool_arm,corrected,design_pdb,0,0,0
+tool_arm,corrected,design,10,20,10
+tool_arm,all,registered units,20,40,20
+tool_arm,all,numeric cluster for every domain,20,40,20
+tool_arm,all,+ cross-strata same protein (review),20,40,20
+tool_arm,all,corrected units,20,40,20
+retest,registered,natural,28,56,28
+retest,registered,designed,28,56,28
+retest,corrected,natural,26,52,26
+retest,corrected,natural_construct,3,6,3
+retest,corrected,design_pdb,1,2,1
+retest,corrected,design,26,52,26
+retest,all,registered units,56,112,56
+retest,all,numeric cluster for every domain,56,112,56
+retest,all,+ cross-strata same protein (review),56,112,56
+retest,all,corrected units,56,112,56

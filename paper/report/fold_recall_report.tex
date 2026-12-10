@@ -1,0 +1,120 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdftitle={What does the language model actually add? Controlled tests of recall versus reasoning when large language models meet protein questions},pdfauthor={Luiz Felipe Piochi}]{hyperref}
+\urlstyle{tt}
+\setlength{\parskip}{0.3em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\parindent}{0pt}
+\linespread{0.95}
+\title{What does the language model actually add?\\[0.3em]\large Controlled tests of recall versus reasoning when large language models meet protein questions}
+\author{Luiz Felipe Piochi}
+\date{10 December 2026}
+\definecolor{cLLM}{HTML}{0072B2}
+\definecolor{cLLMR}{HTML}{D55E00}
+\definecolor{cSCR}{HTML}{009E73}
+\definecolor{cLLMB}{HTML}{CC79A7}
+\definecolor{cREF}{HTML}{444444}
+\definecolor{cGREY}{HTML}{777777}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask what a pretrained language model adds when it is given a protein structure task, and we test it with controls. A frozen ESM-2 650M encoder feeds OLMo-2 7B with LoRA and a frame head (LMFold). On 339 test chains with no detectable training relative above 30\% identity, the pretrained model reaches TM-score 0.599 and the same network with random initial weights 0.558 (difference +0.040, 7\% relative, consistent but modest). One seed per arm. The lead shrinks during training. LMFold is far below ESMFold (0.847).
+\end{abstract}
+\section{Question and design}\label{sec:question}
+A language model that scores well on a protein question may be reading the sequence. It may also be recalling a protein, or a close relative, that it saw in training. This report asks one question: what does the language model add that a cheaper thing does not? The main test builds a folding model on an LLM (LMFold, part 4) and changes one thing at a time. There are three controls. First, the same network with random initial weights replaces the text-pretrained LLM. Second, a 12-layer trunk trained from scratch replaces the LLM on the same ESM-2 vectors. Third, the residues are shuffled at prediction time, which asks whether the model reads residue order. Every test was registered, with its statistic and its reading rule, before its result existed. Parts 1 to 3 are earlier tests of the same question and are summarised in one section below.
+
+\section{Model and data}\label{sec:model}
+LMFold follows the strategy of RumiFold \cite{rumifold}, rebuilt with open components. Only the sequence enters: no alignment, no template, no retrieved structure. Each residue is embedded by the frozen last layer of ESM-2 650M \cite{lin2023}. A bridge turns that vector into the input embedding of OLMo-2-1124-7B \cite{olmo2}. The LLM is read bidirectionally, in two passes, and is frozen except for LoRA \cite{lora} of rank 64. A linear head gives nine numbers per residue, which place N, CA and C. The loss is frame-aligned point error \cite{jumper2021} plus a bond term and a clash term. 182.0 M parameters are trained, for 6 epochs (14,916 steps), one seed per arm. Training uses 39,763 chains of 30 to 256 residues: 6,391 PDB chains and 33,372 AlphaFold Database chains \cite{afdb}.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[node distance=0.28cm,box/.style={draw,rounded corners=2pt,text width=2.15cm,minimum height=1.5cm,align=center,font=\scriptsize,inner sep=2pt},
+ tr/.style={box,fill=blue!8},fr/.style={box,fill=gray!12},>=stealth]
+\node[box] (a) {amino-acid sequence (letters only)};
+\node[fr,right=of a] (b) {ESM-2 650M, last layer (frozen)};
+\node[tr,right=of b] (c) {bridge (trained), replaces the residue token embedding};
+\node[tr,right=of c] (d) {OLMo-2 7B, LoRA r64, bidirectional, two passes};
+\node[tr,right=of d] (e) {linear frame head, 9 numbers per residue};
+\node[box,right=of e] (f) {backbone N, CA, C; loss FAPE + bond + clash};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f} \draw[->] (\u) -- (\v);
+\end{tikzpicture}
+\caption{The LMFold trunk. Only the sequence enters: no alignment, no template, no retrieved structure. Shaded boxes carry trained parameters; the ESM-2 box is frozen.}\label{fig:diagram}
+\end{figure}
+The split is by release date. The test set has 2,173 chains released from 2025-01-01, scored once per arm, as registered. The headline subset, ``le30'', has 339 chains in 170 units. Its chains have no detectable training relative above 30\% identity (MMseqs2 \cite{mmseqs2}, E at most 1e-3). This is ``no detectable relative'', not ``a new fold''. The metric is full-length C-alpha TM-score \cite{tmscore}. The unit of every interval and test is the 30\%-identity cluster: bootstrap over units for intervals, sign-flip over units for tests.
+
+\section{Results}\label{sec:results}
+Table~\ref{tab:main} and Table~\ref{tab:pairs} give the le30 results. The pretrained model scores 0.599 [0.572, 0.627]. It is above the same network with random initial weights by +0.040 [0.031, 0.051] TM, 7\% relative: consistent but modest, from one seed per arm. It is above the from-scratch trunk on the same vectors by +0.085 [0.071, 0.099], 17\% relative. Shuffling the residues drops TM from 0.599 to 0.200, so the model reads the sequence. The strict subset (317 chains, 156 units) gives the same three readings.
+
+\begin{table}[!htbp]\centering
+\caption{Full-length TM-score on the le30 test chains (339 chains, 170 units): unit-weighted mean and 95\% bootstrap interval over units. One seed per arm; the intervals are over test units, not over training runs. The two references are not arms of the controlled comparison; the ESM-2 head has a different training recipe.}\label{tab:main}
+\small
+\begin{tabular}{lrr}\toprule
+Model & TM-score & 95\% interval \\ \midrule
+P4-LLM (pretrained OLMo-2 7B, LoRA) & 0.599 & [0.572, 0.627] \\
+P4-LLM-R (same network, random initial weights) & 0.558 & [0.532, 0.587] \\
+P4-SCR (12-layer trunk from scratch) & 0.514 & [0.488, 0.541] \\
+P4-LLM-B (3x larger AFDB pool) & 0.603 & [0.575, 0.631] \\
+ESM-2 head, no LLM (reference, descriptive) & 0.572 & [0.546, 0.600] \\
+ESMFold (reference) & 0.847 & [0.823, 0.871] \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[!htbp]\centering
+\caption{The three registered paired differences on le30. Bootstrap interval over units; the sign-flip p of each sits at the floor of 200,000 draws (at most 5e-6). Relative size is the difference divided by the second mean.}\label{tab:pairs}
+\small
+\begin{tabular}{lrrrrr}\toprule
+Difference (a minus b) & a & b & a minus b & relative to b & 95\% interval \\ \midrule
+Pretrained minus random initial weights & 0.599 & 0.558 & +0.040 & 7\% & [0.031, 0.051] \\
+Pretrained minus from-scratch trunk & 0.599 & 0.514 & +0.085 & 17\% & [0.071, 0.099] \\
+Real minus shuffled residues & 0.599 & 0.200 & +0.399 & 199\% & [0.372, 0.426] \\
+\bottomrule\end{tabular}
+\end{table}
+LMFold is far below ESMFold. On le30 the paired difference is $-$0.249 [$-$0.274, $-$0.223] TM (0.599 against 0.847); on all 2,173 test chains it is $-$0.159 (0.706 against 0.866). This is a controlled comparison of trunks, not a competitive folding model.
+
+The lead of the pretrained model over the random-initialised one falls during training. On the 82 le30 validation chains it is 0.187 at epoch 1 and 0.034 at epoch 6 (Figure~\ref{fig:gap}). Whether it closes with longer training is not known: a 12-epoch extension was registered after the curves had been seen, and was withdrawn before it started. A 3x larger AFDB pool at equal compute changed nothing detectable (+0.004 [$-$0.003, +0.011], p 0.28): not decided.
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}\begin{axis}[width=0.92\linewidth,height=5.2cm,ymin=0.0,ymax=0.22,xmin=0.6,xmax=6.4,xtick={1,2,3,4,5,6},xticklabels={{1},{2},{3},{4},{5},{6}},ytick={0.0,0.05,0.1,0.15,0.2},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2,/pgf/number format/fixed zerofill},ylabel={TM-score difference},ymajorgrids,grid style={gray!25},tick label style={font=\footnotesize},label style={font=\footnotesize},legend style={font=\footnotesize,at={(0.5,-0.22)},anchor=north,legend columns=3,draw=none},]
+\addplot[cREF,thick,mark=*,mark size=2.2] coordinates {(1,0.18730000000000002) (2,0.10759999999999997) (3,0.05449999999999999) (4,0.04520000000000002) (5,0.038000000000000034) (6,0.03390000000000004)};
+\addlegendentry{P4-LLM minus P4-LLM-R}
+\end{axis}\end{tikzpicture}
+\caption{The pretrained model's lead over the random-initialised one on validation, per epoch. Differences of the validation means of the two arms. The protocol also states the lead on all 310 validation chains: about 0.25 at epoch 1 and 0.04 at epoch 6; only epochs 5 and 6 are recorded to four decimals.}\label{fig:gap}
+\end{figure}
+\section{Context from parts 1 to 3}\label{sec:context}
+Parts 1 and 2 ask Claude models and an open model to separate a broken protein variant from a tolerated one in matched pairs of stability measurements \cite{tsuboyama2023}. Without the wild type, three Claude models rank the tolerated variant first in 0.61 to 0.74 of 200 pairs (96 units; chance 0.50), against 0.906 for ESM-2 650M. Told the wild type and the substitution, they reach 0.945 to 0.952. Part 3 reads structure prediction as recall. 70.6\% of the test chains have a training relative at 90\% identity or more. A copy of the best relative, with no learning, scores 0.928 on those chains and 0.084 on le30. A mean score over a test set therefore depends strongly on how many chains have a relative. This is why part 4 gets only the sequence.
+
+\section{Limits}\label{sec:limits}
+\begin{itemize}\itemsep0pt
+\item \textbf{Far below ESMFold.} 0.599 against 0.847 on le30 ($-$0.249 TM). No claim is made against ESMFold or any other folding model. The numbers are not comparable with those of RumiFold, which trains on about 1.6 million assemblies.
+\item \textbf{One seed per arm.} The intervals are over test units, not training runs. The seed spread is unknown, so the 7\% gap could be larger or smaller.
+\item \textbf{The lead is still shrinking at epoch 6} and is unknown beyond it. The 12-epoch extension (Amendment 8) was withdrawn; nothing was run.
+\item \textbf{The no-LLM head.} An ESM-2 head without the LLM, from part 3, reaches 0.572 [0.546, 0.600] on le30, against 0.599 for the LLM trunk. This is descriptive: a different training recipe, not a registered test.
+\item \textbf{Larger pool: not decided.} The registered tests are on P4-LLM.
+\item \textbf{Small budget, one recipe.} 39,763 chains, 6 epochs, a recipe fixed in advance (only the learning rate of the scratch trunk was chosen, on validation).
+\item \textbf{Scope.} Chains are 30 to 256 residues from X-ray monomers; the head places backbone atoms only. ``le30'' means no detectable relative at E of 1e-3, which misses some remote homologues.
+\item \textbf{Parts 1 and 2.} One dataset, one prompt wording, three Claude models, one replicate per item. Family-level homology is not merged, so intervals are somewhat optimistic. The wild types are public and may be in the models' training data: recall is quantified, not excluded. The part-2 model saw 5,212 pairs from a small pool.
+\item \textbf{Negative or not decided, as registered.} Without the wild type the Claude models are well below ESM-2 and a burial rule. Part 2: the masking test of whether the trained model reads the changed residue is null (p 0.40; Claude 0.80), the composition control is not decided, and a rule with no model matches or beats the trained model. Analysis SC (do stated structures help?): the registered primary is not decided for all three models. Part 3: an LLM agent does not decide better than a fitted router, and the substitution test on structure engines is not decided.
+\item \textbf{Registered and not run, or withdrawn.} Analysis SC6 (replication) was not run. Amendment 7 (a ``fold notes'' arm) was cancelled before any training. An earlier dynamics-head idea for part 4 was withdrawn before use.
+\item \textbf{Disclosed deviations.} The P4-LLM-B stop rule was judged after epoch 1 instead of epoch 2. One code freeze was rebuilt after a file-name bug, before any model was scored. A bug in \path{p4_analyze.py} that left one reference arm unread was fixed before the single test run. Three arms ran from an older code freeze than the analysis code. Details are in \path{PROTOCOL.md}.
+\item \textbf{Cost and engineering.} Peak memory at prediction (2.1 GB for the scratch trunk, 19.0 GB for the LLM arms) is indicative only. The engineering in the repository is not a result of this report. Its 1,138 unit tests pass on GitHub CI under Python 3.11, 3.12 and 3.14, and the container image builds there; this checks the code, not the science. Raw model responses are not released.
+\end{itemize}
+
+\section{Related work}\label{sec:related}
+RumiFold \cite{rumifold} trains an LLM to fold from the sequence with a frozen protein encoder, LoRA, two bidirectional passes and a linear frame head. It reports a text-pretraining control in which the pretrained model helps while the base is frozen. LMFold takes its recipe from that paper, not its model or numbers: the encoder, LLM, data and compute differ. Wu et al. \cite{wu2025} study whether retrieval or an LLM carries text-based protein understanding, which supports the recall theme. NanoFold \cite{nanofold} is a benchmark for structure models trained from scratch on a fixed set with alignments; LMFold uses a pretrained encoder and LLM and no alignment, so it cannot be entered as built.
+
+\section{Where the rest is}\label{sec:rest}
+The engineering around the question (an agent, MCP tools, retrieval and a small HTTP service) is in the repository and on the project page; it is not a result of this report. The registered protocol, with its amendments, deviations and frozen-code hashes, is \path{PROTOCOL.md}. Every number of the page is traced to a file and row in \path{site/NUMBERS.md}. The code is under the MIT licence; the report and the page are under CC BY 4.0 (files \path{LICENSE} and \path{LICENSE-docs.md}).
+
+\bibliographystyle{plain}
+{\footnotesize\bibliography{refs}}
+\end{document}

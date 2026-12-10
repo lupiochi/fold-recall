@@ -1,0 +1,74 @@
+# Two ways to run the service in containers.
+#
+#   docker compose up --build demo
+#       The replayed demo of demo/DEMO.md at http://127.0.0.1:8000. No model, no key, nothing to download.
+#       Requests: bash demo/curl_demo.sh
+#
+#   export FOLDRECALL_SERVICE_TOKEN=$(openssl rand -hex 16)
+#   docker compose --profile local up --build
+#       The same service at http://127.0.0.1:8001 with an open-weight model behind /judge, served by Ollama in
+#       a second container. The first start downloads the model (a few GB for the default). Without a token of
+#       16 characters or more the service starts with /judge switched off (403 judge_disabled).
+#
+#       curl -sS -X POST http://127.0.0.1:8001/judge -H "Authorization: Bearer $FOLDRECALL_SERVICE_TOKEN" \
+#            -H 'Content-Type: application/json' \
+#            -d '{"sequence":"<20-120 residues>","mode":"direct","model":"qwen3:4b"}'
+#
+#       Agent mode calls the two tools, which answer from the demo table only (198 sequences): for any other
+#       sequence the model is told the tool has no entry. What differs from the Claude service, and how to read
+#       an answer of a small model, is in the docstring of src/foldrecall/local.py.
+#
+# The model runs on the CPU as written: a 4-billion-parameter model then needs minutes per answer. For a quick
+# look set FOLDRECALL_OPENAI_MODEL=qwen3:1.7b; for a GPU add a device reservation to the ollama service
+# (https://docs.docker.com/compose/how-tos/gpu-support/).
+name: fold-recall
+
+services:
+  demo:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  ollama:
+    profiles: [local]
+    image: ollama/ollama            # pin a tag or a digest for a run that has to be repeated
+    environment:
+      OLLAMA_CONTEXT_LENGTH: "16384"    # the agent's prompt and tool results do not fit the default window
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  model:
+    profiles: [local]
+    image: ollama/ollama
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull"]
+    command: ["${FOLDRECALL_OPENAI_MODEL:-qwen3:4b}"]
+    restart: "no"
+
+  judge:
+    profiles: [local]
+    build: .
+    depends_on:
+      model:
+        condition: service_completed_successfully
+    environment:
+      FOLDRECALL_OPENAI_BASE_URL: http://ollama:11434/v1
+      FOLDRECALL_OPENAI_MODEL: ${FOLDRECALL_OPENAI_MODEL:-qwen3:4b}
+      FOLDRECALL_OPENAI_TIMEOUT_S: ${FOLDRECALL_OPENAI_TIMEOUT_S:-600}
+      FOLDRECALL_TOOL_CACHE: /app/demo/tool_cache_demo.json
+      FOLDRECALL_SERVICE_TOKEN: ${FOLDRECALL_SERVICE_TOKEN:-}
+    command: ["uvicorn", "--factory", "foldrecall.local:create_app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    ports:
+      - "127.0.0.1:8001:8000"
+
+volumes:
+  ollama:

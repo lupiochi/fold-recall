@@ -1,0 +1,5 @@
+model,readout,n_items,n_low_mass,share_low_mass,joint_mass_median,flagged
+ol7b,Y_plain,400,0,0.0,0.7141886953115499,False
+F1,Y_plain,400,91,0.2275,0.9989554292921643,False
+F0,Y_plain,400,0,0.0,0.6425137450527079,False
+F3,Y_plain,400,55,0.1375,0.9999691867375389,False

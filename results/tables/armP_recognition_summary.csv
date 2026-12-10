@@ -1,0 +1,4 @@
+model,natural_n,natural_recognised,natural_wrong_pdb,designed_n,designed_pdb_named,probe_parsed,cost_usd
+claude-fable-5-2,50,22,22,50,24,100/100,2.161824
+claude-opus-5-5,50,9,19,50,28,100/100,0.873542
+claude-sonnet-5-5,50,2,14,50,4,100/100,0.359896

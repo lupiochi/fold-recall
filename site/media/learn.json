@@ -1,0 +1,72 @@
+{
+ "chain": "val00112",
+ "length": 84,
+ "rule": "Fixed in advance, not picked by eye: of the 82 validation chains with no relative above 30% identity in the training pool, the 32 that are 60 to 150 residues long were sorted by the TM-score of P4-LLM (epoch 6); this is the 75th percentile (rank 24 of 32, nearest rank).",
+ "fps": 30,
+ "duration": 15.1,
+ "panels": [
+  "experimental",
+  "P4-LLM",
+  "P4-LLM-R"
+ ],
+ "epochs": [
+  {
+   "epoch": 1,
+   "t_hold_start": 0.0,
+   "t_hold_end": 1.6,
+   "tm": {
+    "P4-LLM": 0.3452,
+    "P4-LLM-R": 0.2796
+   }
+  },
+  {
+   "epoch": 2,
+   "t_hold_start": 2.2,
+   "t_hold_end": 3.8,
+   "tm": {
+    "P4-LLM": 0.6048,
+    "P4-LLM-R": 0.4146
+   }
+  },
+  {
+   "epoch": 3,
+   "t_hold_start": 4.4,
+   "t_hold_end": 6.0,
+   "tm": {
+    "P4-LLM": 0.637,
+    "P4-LLM-R": 0.4675
+   }
+  },
+  {
+   "epoch": 4,
+   "t_hold_start": 6.6,
+   "t_hold_end": 8.2,
+   "tm": {
+    "P4-LLM": 0.7423,
+    "P4-LLM-R": 0.5549
+   }
+  },
+  {
+   "epoch": 5,
+   "t_hold_start": 8.8,
+   "t_hold_end": 10.4,
+   "tm": {
+    "P4-LLM": 0.7082,
+    "P4-LLM-R": 0.583
+   }
+  },
+  {
+   "epoch": 6,
+   "t_hold_start": 11.0,
+   "t_hold_end": 15.1,
+   "tm": {
+    "P4-LLM": 0.7118,
+    "P4-LLM-R": 0.5845
+   }
+  }
+ ],
+ "sequence": "GSHMTGGSVHSSPAIGQDGTIYVGSNDHYLYAINPNGKLKWKFETGGSVHSSPAIGQDGTIYVGSNDHYLYAINPNGKLKWKFE",
+ "note": "epochs are re-predictions of the saved checkpoints; epoch-6 TM matches the saved prediction files within 0.005",
+ "morph_seconds": 0.6,
+ "loop": "rock period = duration; the loop jumps from epoch 6 back to epoch 1"
+}

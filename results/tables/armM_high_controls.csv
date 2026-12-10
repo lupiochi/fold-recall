@@ -1,0 +1,4 @@
+model,n_domains,median_wt,median_shuffled,wt_above_shuffle,sequence_aware
+claude-fable-5-2,100,0.5,0.3,0.96,True
+claude-opus-5-5,100,0.6,0.45,0.9400000000000001,True
+claude-sonnet-5-5,99,0.6,0.45,0.9444444444444444,True

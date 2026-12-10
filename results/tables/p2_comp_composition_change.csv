@@ -1,0 +1,9 @@
+model,comparison,units,tested,acc_a,acc_b,diff,ci_low,ci_high,p,p_method,n_pairs,n_units,units_a_higher,units_a_lower
+F1,shuffled minus real,corrected,False,0.7456597222222222,0.7951388888888888,-0.049479166666666664,-0.109375,0.010416666666666666,,,200,96,12,23
+F1,shuffled minus real,registered,False,0.745,0.8,-0.055,-0.12,0.01,,,200,100,13,24
+F0,shuffled minus real,corrected,False,0.5269097222222222,0.48003472222222227,0.046875,-0.052083333333333336,0.14583333333333334,,,200,96,30,25
+F0,shuffled minus real,registered,False,0.53,0.48,0.05,-0.05,0.15,,,200,100,32,26
+F3,shuffled minus real,corrected,False,0.7135416666666666,0.8151041666666666,-0.1015625,-0.1796875,-0.0234375,,,200,96,12,31
+F3,shuffled minus real,registered,False,0.71,0.82,-0.11,-0.185,-0.035,,,200,100,12,33
+ol7b,shuffled minus real,corrected,False,0.4756944444444444,0.5581597222222222,-0.08246527777777778,-0.171875,0.005208333333333326,,,200,96,24,37
+ol7b,shuffled minus real,registered,False,0.475,0.555,-0.08,-0.17,0.01,,,200,100,25,37

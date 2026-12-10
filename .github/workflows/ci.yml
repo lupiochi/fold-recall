@@ -1,0 +1,74 @@
+# Lint, unit tests and the container image. No secrets, no network call to any model provider, no GPU.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.14"]
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      # The tests build tiny models from a config; nothing is downloaded. Offline makes a stray download fail.
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install (agent and dev extras, CPU-only torch, transformers)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[agent,dev]"
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers>=4.48"
+      - name: Optional packages the tests rely on are present
+        # Most test modules start with pytest.importorskip, so a missing package would turn into silent skips
+        # and a green run. This step makes it a failure instead.
+        run: python -c "import anthropic, fastapi, gemmi, httpx, httpx2, langgraph, mcp, pydantic, starlette, torch, transformers"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Tests
+        run: pytest -q -rs
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t fold-recall:ci .
+      - name: The replayed demo answers from inside the container
+        # The model behind /judge is a recording, so the two probabilities are fixed.
+        run: |
+          docker run -d --name demo -p 127.0.0.1:8000:8000 fold-recall:ci
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          bash demo/curl_demo.sh | tee demo_out.txt
+          grep -q '"p_fold": 0.25' demo_out.txt
+          grep -q '"p_fold": 0.85' demo_out.txt
+      - name: Container log
+        if: always()
+        run: docker logs demo || true
+      - name: The compose file is valid
+        run: docker compose --profile local config --quiet

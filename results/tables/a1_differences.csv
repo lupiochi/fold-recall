@@ -1,0 +1,13 @@
+comparison,family,diff,ci_low,ci_high,p,n_units,p_holm
+fable_ML - fable_L,A1 (Holm over 6),0.0425,-0.0075,0.0925,0.12985935070324647,100,0.5194374028129859
+opus_ML - fable_L,A1 (Holm over 6),-0.075,-0.1575,0.0025,0.08380958095209524,100,0.4190479047604762
+sonnet_ML - fable_L,A1 (Holm over 6),-0.0125,-0.0825,0.06,0.7857960710196449,100,1.0
+all3_M - fable_L,A1 (Holm over 6),0.02,-0.0475,0.085,0.6148519257403713,100,1.0
+all3_L - fable_L,A1 (Holm over 6),0.035,-0.02,0.0875,0.2538087309563452,100,0.7614261928690356
+all6 - fable_L,A1 (Holm over 6),0.125,0.07,0.18006249999999907,4.9999750001249995e-05,100,0.00029999850000749997
+fable_ML - fable_M,descriptive (no test),0.07,0.0275,0.115,,100,
+fable_ML - fable_L,descriptive (no test),0.0425,-0.0075,0.0925,,100,
+opus_ML - opus_M,descriptive (no test),0.0375,-0.0175,0.09,,100,
+opus_ML - opus_L,descriptive (no test),0.0525,0.0075,0.0975,,100,
+sonnet_ML - sonnet_M,descriptive (no test),0.04,0.0025,0.0775,,100,
+sonnet_ML - sonnet_L,descriptive (no test),0.08,0.035,0.125,,100,

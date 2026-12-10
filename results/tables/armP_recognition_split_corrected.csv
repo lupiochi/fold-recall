@@ -1,0 +1,7 @@
+model,domains,n_domains,n_recognised,n_not,acc_recognised,acc_not,diff,p_perm,recognised_domains
+claude-fable-5-2,every test domain with a PDB entry,58,26,32,0.8076923076923077,0.703125,0.10456730769230771,0.21095394523027386,"2OP7.pdb, 1TG0.pdb, 1ZLM.pdb, 2LO1.pdb, 2QFF.pdb, 2JT1.pdb, 1URF.pdb, 6EWS.pdb, 1UFM.pdb, 2JVD.pdb, 5UP5.pdb, 5UYO.pdb, 1YRF.pdb, 1UZC.pdb, 1A32.pdb, 1TUD.pdb, 2MI6.pdb, 2K5N.pdb, 2MYX.pdb, 1PV0.pdb, 2AMI.pdb, 2LVN.pdb, v2_2HDZ.pdb, v2R31S|R32S_2N5D.pdb, HEEH_rd4_0097.pdb, HHH_rd1_0142.pdb"
+claude-fable-5-2,provenance natural only,45,19,26,0.7763157894736842,0.7211538461538461,0.055161943319838036,0.612081939590302,"2OP7.pdb, 1TG0.pdb, 1ZLM.pdb, 2LO1.pdb, 2QFF.pdb, 2JT1.pdb, 1URF.pdb, 6EWS.pdb, 1UFM.pdb, 2JVD.pdb, 1YRF.pdb, 1UZC.pdb, 1A32.pdb, 2MI6.pdb, 2K5N.pdb, 2MYX.pdb, 1PV0.pdb, 2AMI.pdb, 2LVN.pdb"
+claude-opus-5-5,every test domain with a PDB entry,58,11,47,0.6590909090909091,0.6329787234042553,0.026112185686653744,0.8830255848720756,"2LO1.pdb, 1UFM.pdb, 5UYO.pdb, 2K28.pdb, 1UZC.pdb, 4UZW.pdb, 1A32.pdb, 1PV0.pdb, 2LVN.pdb, HEEH_rd4_0097.pdb, HHH_rd1_0142.pdb"
+claude-opus-5-5,provenance natural only,45,8,37,0.75,0.6554054054054054,0.09459459459459463,0.46792266038669805,"2LO1.pdb, 1UFM.pdb, 2K28.pdb, 1UZC.pdb, 4UZW.pdb, 1A32.pdb, 1PV0.pdb, 2LVN.pdb"
+claude-sonnet-5-5,every test domain with a PDB entry,58,2,56,1.0,0.6473214285714286,0.3526785714285714,0.15138424307878462,"2LO1.pdb, 1PV0.pdb"
+claude-sonnet-5-5,provenance natural only,45,2,43,1.0,0.5872093023255814,0.41279069767441856,0.08203458982705086,"2LO1.pdb, 1PV0.pdb"

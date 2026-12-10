@@ -1,0 +1,4 @@
+model,records,absent,errored,refused,truncated,answered,usable_p_fold,clean_format,output_tokens_median,cost_usd
+claude-fable-5-2,400,0,0,0,0,400,400,114,670.0,6.597628
+claude-opus-5-5,400,0,0,0,0,400,399,31,808.0,3.7961440000000004
+claude-sonnet-5-5,400,0,0,0,0,400,399,37,797.5,1.890137

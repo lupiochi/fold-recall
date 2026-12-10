@@ -1,0 +1,4 @@
+model,p_correct_given_esm_correct,p_correct_given_esm_wrong,n_esm_correct,n_esm_wrong,llm_correct_esm_wrong,both_correct,both_wrong
+claude-fable-5-2,0.6428571428571429,0.6111111111111112,182,18,11,117,7
+claude-opus-5-5,0.4725274725274725,0.5,182,18,9,86,9
+claude-sonnet-5-5,0.521978021978022,0.5,182,18,9,95,9

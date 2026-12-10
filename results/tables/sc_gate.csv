@@ -1,0 +1,4 @@
+model,pfold_pair_accuracy_recomputed,pfold_pair_accuracy_existing,pairs_differing,wt_q3_rows_differing,wt_p_l5_rows_differing
+claude-fable-5-2,0.7152777777777777,0.7152777777777777,0,0,0
+claude-opus-5-5,0.62890625,0.62890625,0,0,0
+claude-sonnet-5-5,0.6861979166666666,0.6861979166666666,0,0,0

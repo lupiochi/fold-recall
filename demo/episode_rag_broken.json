@@ -1,0 +1,67 @@
+{
+ "format": "foldrecall-episode/1",
+ "model": "claude-opus-5-5",
+ "sequence": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELDSALGVSVDWLLN",
+ "prompt_sha256": "1f94417b4fe34f964773b24c9b433dfa70c08105e3a7531315b0a06b888b23f6",
+ "recorded": "live run of the three-tool agent (the two protein tools plus Swiss-Prot retrieval, identity cap 0.9), 2026-12-09, one development item, one episode, not repeated or selected",
+ "tools": [
+  "fold_confidence",
+  "plm_profile",
+  "retrieve_homologs"
+ ],
+ "truth": {
+  "domain": "1R69.pdb",
+  "mutation": "A49D",
+  "label": "broken",
+  "dg": -0.6128777417629712,
+  "dg_wild_type": 3.1718954353110544
+ },
+ "recorded_cost_usd": 0.08110400000000001,
+ "recorded_tool_results": [
+  {
+   "name": "retrieve_homologs",
+   "arguments": {
+    "k": 5,
+    "sequence": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELDSALGVSVDWLLN"
+   },
+   "result": "{\"length\":61,\"max_identity\":0.9,\"n_rows\":5,\"rows\":[{\"accession\":\"P03036\",\"protein\":\"Regulatory protein cro\",\"organism\":\"Enterobacteria phage 434\",\"identity_pct\":50.8,\"row\":\"TLSERLKKRRIALKMTQTELATKAGVKQQSIQLIEAGVTKRPRFLFEIAMALNCDPVWL..\"},{\"accession\":\"Q37906\",\"protein\":\"Repressor protein CI\",\"organism\":\"Pseudomonas phage D3\",\"identity_pct\":44.8,\"row\":\".LKDRIKAARKHAKLTQAQLAQRVGLDQTSISNLEQGKSQGTSYIAQLASACGVSALWL..\"},{\"accession\":\"Q79RI9\",\"protein\":\"HTH-type transcriptional regulator for conjugative element R391\",\"organism\":\"Providencia rettgeri\",\"identity_pct\":37.3,\"row\":\"TLSERLNHALQLTGVTQSELARRIGIKQQSISQICSGKSARSRYTMQIAEALRVNAHWL..\"},{\"accession\":\"Q79S39\",\"protein\":\"HTH-type transcriptional regulator for conjugative element SXT\",\"organism\":\"Vibrio cholerae\",\"identity_pct\":37.3,\"row\":\"TLSERLNHALQLTGVTQSELARRIGIKQQSISQICSGKSARSRYTMQIAEALRVNAHWL..\"},{\"accession\":\"Q8GJK1\",\"protein\":\"HTH-type transcriptional regulator for conjugative element pMERPH\",\"organism\":\"Shewanella putrefaciens\",\"identity_pct\":37.3,\"row\":\"TLSERLNHALQLTGVTQSELARRIGIKQQSISQICSGKSARSRYTMQIAEALRVNAHWL..\"}]}"
+  }
+ ],
+ "replies": [
+  {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_016KXswXFqkn1pNvumGQdE1u",
+     "name": "retrieve_homologs",
+     "input": {
+      "k": 5,
+      "sequence": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELDSALGVSVDWLLN"
+     }
+    }
+   ],
+   "stop_reason": "tool_use",
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2899,
+    "output_tokens": 412
+   }
+  },
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "I think this is very likely the N-terminal DNA-binding domain of the phage 434 repressor (residues 1–61), carrying one point mutation: Ala49→Asp. My best estimate is that it stays folded, but only just (p_fold = 0.55).\n\n**Identity.** I recall the wild-type 434 repressor N-terminus as …RPRFLPEL**A**SALGVSVDWLLN… (from memory, not database-checked). This sequence matches it except for an Asp at position 49, so it is the A49D mutant. The homolog search fits this: the closest reviewed hits are 434 Cro (51% identity, an exact match at positions 35–46, NGKTKRPRFL) and other phage Cro/CI-type helix-turn-helix (HTH) DNA-binding regulators. The search only returned hits up to 90% identity, so it didn't show the wild-type 434 repressor entry itself.\n\n**Fold.** This is a five-helix Cro/CI-type bundle, with the DNA-recognition helix-turn-helix formed by helices 2 and 3.\n\n**Stability call.** The wild-type fragment is moderately stable. Residue 49 is near the start of helix 4, close to its hydrophobic face (F44, L45, L48, L52). If Ala49 is partly buried or packs against helix 1, putting a charged Asp there could cost roughly 1–2 kcal/mol. That could push it near or below the 1 kcal/mol cutoff, so I'm putting it close to even odds. I did not run the structure-confidence or language-model tools, so this rests on homology and reasoning only.\n\n**Predicted structure if folded.**\n- Helix 1: residues 2–13\n- Helix 2: residues 17–24\n- Helix 3: residues 28–36\n- Helix 4: residues 46–52\n- Helix 5: residues 56–60\n- Everything else is loop.\n\nThe long-range contacts are guesses at hydrophobic-core packing typical of this fold, not taken from a solved structure.\n\n{\"p_fold\": 0.55, \"ss\": \"CHHHHHHHHHHHHCCCHHHHHHHHCCCHHHHHHHHHCCCCCCCCCCHHHHHHHCCCHHHHHC\", \"contacts\": [[6, 59, 0.5], [2, 59, 0.3], [6, 52, 0.4], [11, 45, 0.5], [11, 48, 0.5], [13, 31, 0.5], [15, 31, 0.5], [20, 34, 0.5], [20, 44, 0.4], [13, 44, 0.4], [17, 31, 0.4], [31, 48, 0.4], [34, 44, 0.4], [45, 58, 0.4], [44, 59, 0.3], [10, 56, 0.3], [7, 48, 0.4], [24, 52, 0.3], [16, 31, 0.3], [20, 31, 0.0]]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3937,
+    "output_tokens": 2276
+   }
+  }
+ ]
+}

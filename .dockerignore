@@ -1,0 +1,9 @@
+# Only pyproject.toml, README.md, requirements-lock.txt, src/ and demo/ go into the image.
+*
+!pyproject.toml
+!README.md
+!requirements-lock.txt
+!src
+!demo
+**/__pycache__
+**/*.pyc

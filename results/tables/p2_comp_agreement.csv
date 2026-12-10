@@ -1,0 +1,5 @@
+model,pairs_decided_by_both,share_same_outcome,both_right,both_wrong,model_right_rule_wrong,model_wrong_rule_right
+F1,194,0.8195876288659794,145,14,12,23
+F0,194,0.5051546391752577,83,15,11,85
+F3,194,0.8092783505154639,147,10,16,21
+ol7b,194,0.5360824742268041,92,12,14,76

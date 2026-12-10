@@ -1,0 +1,6 @@
+comparison,family,diff,ci_low,ci_high,p,n_units,p_holm
+esm2+llm - esm2 (log_loss),A3 (Holm over 2),-0.07229090800667733,-0.11086215191276724,-0.03845859894536543,2.4999875000624998e-05,100,4.9999750001249995e-05
+esm2+llm - esm2 (accuracy),A3 (Holm over 2),0.05,0.01,0.095,0.028629856850715747,100,0.028629856850715747
+llm - esm2 (accuracy),descriptive (no test),-0.045,-0.1175,0.025,,100,
+nofit_z - esm2 (accuracy),descriptive (no test),0.04,0.0,0.085,,100,
+nofit_rank - esm2 (accuracy),descriptive (no test),0.015,-0.04,0.07,,100,

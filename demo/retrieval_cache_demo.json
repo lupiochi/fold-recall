@@ -1,0 +1,77 @@
+{
+ "format": "foldrecall-retrieval-cache/1",
+ "info": {
+  "corpus_release": "UniProt Knowledgebase Release 2026_04 consists of:\nUniProtKB/Swiss-Prot Release 2026_04 of 04-Nov-2026\nUniProtKB/TrEMBL Release 2026_04 of 04-Nov-2026",
+  "corpus_sha256": "1f0a0d0a08d4c932ce91dca0b614fadfca87bd00931d7aad747c523f604d4f46",
+  "max_evalue": 0.001,
+  "retriever": "hybrid",
+  "demo": "one entry of the study's retrieval table, for demo/rag_demo.py"
+ },
+ "entries": {
+  "ee5cba6078aa56ed21014428109b5731d74c5a8b1f5772c5af289efd80a2d7fe": {
+   "hits": [
+    {
+     "accession": "P16117",
+     "bits": 116.7013088719938,
+     "coverage": 1.0,
+     "evalue": 9.44719013371073e-26,
+     "identity": 0.9836065573770492,
+     "name": "Repressor protein CI (Fragment)",
+     "organism": "Enterobacteria phage 434",
+     "row": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELASALGVSVDWLLN"
+    },
+    {
+     "accession": "P03036",
+     "bits": 58.53617290847346,
+     "coverage": 0.9672131147540983,
+     "evalue": 3.053186144940122e-08,
+     "identity": 0.5084745762711864,
+     "name": "Regulatory protein cro",
+     "organism": "Enterobacteria phage 434",
+     "row": "TLSERLKKRRIALKMTQTELATKAGVKQQSIQLIEAGVTKRPRFLFEIAMALNCDPVWL.."
+    },
+    {
+     "accession": "Q37906",
+     "bits": 51.6025805419611,
+     "coverage": 0.9508196721311475,
+     "evalue": 3.732265780399523e-06,
+     "identity": 0.4482758620689655,
+     "name": "Repressor protein CI",
+     "organism": "Pseudomonas phage D3",
+     "row": ".LKDRIKAARKHAKLTQAQLAQRVGLDQTSISNLEQGKSQGTSYIAQLASACGVSALWL.."
+    },
+    {
+     "accession": "Q79RI9",
+     "bits": 46.20978647911816,
+     "coverage": 0.9672131147540983,
+     "evalue": 0.00015680696037256723,
+     "identity": 0.3728813559322034,
+     "name": "HTH-type transcriptional regulator for conjugative element R391",
+     "organism": "Providencia rettgeri",
+     "row": "TLSERLNHALQLTGVTQSELARRIGIKQQSISQICSGKSARSRYTMQIAEALRVNAHWL.."
+    },
+    {
+     "accession": "Q79S39",
+     "bits": 46.20978647911816,
+     "coverage": 0.9672131147540983,
+     "evalue": 0.00015680696037256723,
+     "identity": 0.3728813559322034,
+     "name": "HTH-type transcriptional regulator for conjugative element SXT",
+     "organism": "Vibrio cholerae",
+     "row": "TLSERLNHALQLTGVTQSELARRIGIKQQSISQICSGKSARSRYTMQIAEALRVNAHWL.."
+    },
+    {
+     "accession": "Q8GJK1",
+     "bits": 46.20978647911816,
+     "coverage": 0.9672131147540983,
+     "evalue": 0.00015680696037256723,
+     "identity": 0.3728813559322034,
+     "name": "HTH-type transcriptional regulator for conjugative element pMERPH",
+     "organism": "Shewanella putrefaciens",
+     "row": "TLSERLNHALQLTGVTQSELARRIGIKQQSISQICSGKSARSRYTMQIAEALRVNAHWL.."
+    }
+   ],
+   "sequence": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELDSALGVSVDWLLN"
+  }
+ }
+}

@@ -1,0 +1,63 @@
+# The service with a real open-weight model behind /judge, on a GitHub runner: Ollama in one container, the
+# service in another (compose.yaml, profile "local"). Started by hand only (Actions > live-model > Run workflow).
+#
+# What it checks is the wire: that a real model server accepts what foldrecall.openai_compat sends and that the
+# service turns its reply into the documented response. It says nothing about protein knowledge: one sequence,
+# a small model on a CPU. A small model may break the answer format; the response then has p_fold_ok false,
+# and that is reported, not failed.
+#
+# Status: manual trigger only; it has not been run. The unit tests replay the documented wire format through an
+# in-memory transport; this workflow is the first time the client meets a live server. It needs a Docker
+# daemon and downloads the model from Ollama's registry. First run on GitHub: see the Actions tab.
+name: live-model
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Ollama model tag
+        default: "qwen3:1.7b"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FOLDRECALL_OPENAI_MODEL: ${{ inputs.model }}
+      FOLDRECALL_OPENAI_TIMEOUT_S: "900"
+      FOLDRECALL_SERVICE_TOKEN: ci-only-token-protects-nothing
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Ollama, pull the model, start the service
+        run: |
+          docker compose --profile local up --build --detach
+          for _ in $(seq 1 180); do
+            if curl -fsS http://127.0.0.1:8001/health >/dev/null 2>&1; then break; fi
+            sleep 5
+          done
+          curl -fsS http://127.0.0.1:8001/health
+      - name: One question, asked directly and through the agent
+        run: |
+          SEQ=$(python3 -c "import json; print(json.load(open('demo/episode_tolerated.json'))['sequence'])")
+          for MODE in direct agent; do
+            curl -sS --max-time 1000 -o "judge_$MODE.json" -w "$MODE: HTTP %{http_code}\n" \
+              -X POST http://127.0.0.1:8001/judge \
+              -H "Authorization: Bearer $FOLDRECALL_SERVICE_TOKEN" -H 'Content-Type: application/json' \
+              -d "{\"sequence\":\"$SEQ\",\"mode\":\"$MODE\",\"model\":\"$FOLDRECALL_OPENAI_MODEL\"}" | tee -a status.txt
+            python3 - "judge_$MODE.json" <<'PY'
+          import json, sys
+          body = json.load(open(sys.argv[1]))
+          keep = ("mode", "model", "p_fold", "p_fold_ok", "turns", "stop", "cost_usd", "problems")
+          print(json.dumps({key: body.get(key) for key in keep}, indent=2))
+          print("tool calls:", [(call.get("name"), call.get("status")) for call in body.get("tool_calls", [])])
+          PY
+          done
+          test "$(grep -c 'HTTP 200' status.txt)" = 2
+          python3 -c "import json; b = json.load(open('judge_direct.json')); assert b['turns'] >= 1 and b['stop'] not in ('error', 'timeout'), b['stop']"
+      - name: Logs
+        if: always()
+        run: docker compose --profile local logs --no-color --tail 200 || true

@@ -1,0 +1,9 @@
+subset,test,n_chains,n_units,mean_a,mean_b,diff,ci_low,ci_high,role,p,alpha,p_below_alpha
+le30 (primary),P4-LLM-B - P4-LLM,339,170,0.60264,0.59883,0.0038148,-0.002972,0.010868,"PLANNED (family of one, alpha 0.05, two-sided sign-flip over units)",0.28448,0.05,False
+strict30,P4-LLM-B - P4-LLM,317,156,0.60676,0.60638,0.0003823,-0.0061971,0.0070987,"descriptive (reported, not tested)",,,
+all,P4-LLM-B - P4-LLM,2173,490,0.70929,0.70649,0.0027955,-0.0013786,0.0071298,"descriptive (reported, not tested)",,,
+stratum 30-50%,P4-LLM-B - P4-LLM,142,90,0.74514,0.73701,0.008128,0.00010532,0.016706,"descriptive (reported, not tested)",,,
+stratum 50-90%,P4-LLM-B - P4-LLM,150,88,0.74619,0.74084,0.0053492,-0.0039866,0.0158,"descriptive (reported, not tested)",,,
+stratum <30%,P4-LLM-B - P4-LLM,90,27,0.74429,0.73843,0.0058601,-0.0043475,0.014982,"descriptive (reported, not tested)",,,
+stratum >=90%,P4-LLM-B - P4-LLM,1534,171,0.78103,0.784,-0.0029645,-0.01063,0.0048677,"descriptive (reported, not tested)",,,
+stratum novel,P4-LLM-B - P4-LLM,257,150,0.58177,0.57739,0.0043796,-0.0031832,0.012368,"descriptive (reported, not tested)",,,

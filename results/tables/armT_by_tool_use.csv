@@ -1,0 +1,5 @@
+model,tolerated_variant_used_tool,n_pairs,accuracy
+claude-opus-5-5,True,32,0.921875
+claude-opus-5-5,False,8,0.625
+claude-sonnet-5-5,True,1,0.0
+claude-sonnet-5-5,False,39,0.7435897435897436

@@ -1,0 +1,5 @@
+model,pairs_decided_on_real_and_shuffled,share_same_outcome_real_vs_shuffled,pairs_decided_with_the_rule,share_same_outcome_as_rule_on_shuffles,n_missing_pairs
+F1,200,0.745,194,0.788659793814433,0
+F0,200,0.52,194,0.5309278350515464,0
+F3,200,0.67,194,0.7216494845360825,0
+ol7b,200,0.51,194,0.4639175257731959,0

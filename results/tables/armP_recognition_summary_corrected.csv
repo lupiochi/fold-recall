@@ -1,0 +1,22 @@
+model,provenance,n_domains,with_pdb_entry,recognised_corrected,recognised_registered,named_any_pdb,named_wrong_pdb,named_rocklin_entry,rocklin_entries_named
+claude-fable-5-2,natural,45,45,19,19,40,21,0,
+claude-fable-5-2,natural_construct,8,8,3,1,6,3,0,
+claude-fable-5-2,design_pdb,3,3,2,2,2,0,2,"5UP5 x1, 5UYO x1"
+claude-fable-5-2,design,44,2,2,0,20,18,20,"5UOI x1, 5UP1 x3, 5UP5 x13, 5UYO x3"
+claude-fable-5-2,registered natural (50),50,50,22,22,44,22,2,"5UP5 x1, 5UYO x1"
+claude-fable-5-2,registered designed (50),50,8,4,0,24,20,20,"5UOI x1, 5UP1 x3, 5UP5 x13, 5UYO x3"
+claude-fable-5-2,all (100),100,58,26,22,68,42,22,"5UOI x1, 5UP1 x3, 5UP5 x14, 5UYO x4"
+claude-opus-5-5,natural,45,45,8,8,25,17,0,
+claude-opus-5-5,natural_construct,8,8,0,0,4,4,0,
+claude-opus-5-5,design_pdb,3,3,1,1,1,0,1,5UYO x1
+claude-opus-5-5,design,44,2,2,0,26,24,26,"5UOI x6, 5UP1 x5, 5UP5 x12, 5UYO x3"
+claude-opus-5-5,registered natural (50),50,50,9,9,28,19,1,5UYO x1
+claude-opus-5-5,registered designed (50),50,8,2,0,28,26,26,"5UOI x6, 5UP1 x5, 5UP5 x12, 5UYO x3"
+claude-opus-5-5,all (100),100,58,11,9,56,45,27,"5UOI x6, 5UP1 x5, 5UP5 x12, 5UYO x4"
+claude-sonnet-5-5,natural,45,45,2,2,14,12,0,
+claude-sonnet-5-5,natural_construct,8,8,0,0,4,4,0,
+claude-sonnet-5-5,design_pdb,3,3,0,0,0,0,0,
+claude-sonnet-5-5,design,44,2,0,0,2,2,2,"5UOI x1, 5UP5 x1"
+claude-sonnet-5-5,registered natural (50),50,50,2,2,16,14,0,
+claude-sonnet-5-5,registered designed (50),50,8,0,0,4,4,2,"5UOI x1, 5UP5 x1"
+claude-sonnet-5-5,all (100),100,58,2,2,20,18,2,"5UOI x1, 5UP5 x1"

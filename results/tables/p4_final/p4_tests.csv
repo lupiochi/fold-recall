@@ -1,0 +1,10 @@
+subset,test,n_chains,n_units,mean_a,mean_b,diff,ci_low,ci_high,p,p_holm
+le30,P1 text pretraining: P4-LLM - P4-LLM-R,339,170,0.59883,0.55848,0.040348,0.030929,0.050896,5e-06,1.5e-05
+le30,P2 LLM trunk vs from-scratch trunk: P4-LLM - P4-SCR,339,170,0.59883,0.5137,0.085127,0.071111,0.099446,5e-06,1.5e-05
+le30,P3 the order is read: P4-LLM real - residue-shuffled,339,170,0.59883,0.20009,0.39874,0.37205,0.42557,5e-06,1.5e-05
+all,P1 text pretraining: P4-LLM - P4-LLM-R,2173,490,0.70649,0.66677,0.039717,0.034217,0.045427,5e-06,1.5e-05
+all,P2 LLM trunk vs from-scratch trunk: P4-LLM - P4-SCR,2173,490,0.70649,0.6101,0.096387,0.08777,0.10496,5e-06,1.5e-05
+all,P3 the order is read: P4-LLM real - residue-shuffled,2173,490,0.70649,0.18983,0.51666,0.4984,0.53522,5e-06,1.5e-05
+strict30,P1 text pretraining: P4-LLM - P4-LLM-R,317,156,0.60638,0.56484,0.041541,0.031359,0.052511,5e-06,1.5e-05
+strict30,P2 LLM trunk vs from-scratch trunk: P4-LLM - P4-SCR,317,156,0.60638,0.52021,0.086168,0.07176,0.10179,5e-06,1.5e-05
+strict30,P3 the order is read: P4-LLM real - residue-shuffled,317,156,0.60638,0.20126,0.40513,0.37722,0.43277,5e-06,1.5e-05

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does the language model actually add? fold-recall technical report</title>
+<meta name="description" content="A 7B language model taught to fold proteins from sequence, with three controls that measure how much the language model contributes, and the AI-engineering stack built around the experiment.">
+<meta name="citation_title" content="What does the language model actually add? Controlled tests of recall versus reasoning when large language models meet protein questions">
+<meta name="citation_author" content="Luiz Felipe Piochi">
+<meta name="citation_publication_date" content="2026/12/10">
+<meta name="citation_pdf_url" content="fold_recall_report.pdf">
+<style>
+<!--SLOT:css-->
+</style>
+</head>
+<body>
+<header class="strip"><div class="wrap">
+<b>fold-recall</b>
+<span class="tag">Technical report</span>
+<span>Luiz Felipe Piochi</span>
+</div></header>
+
+<main>
+<section class="hero" id="top"><div class="wrap">
+<div>
+<h1>What does the language model actually add?</h1>
+<p class="lede">I trained a 7-billion-parameter language model to predict protein backbones from sequence, with three controls that measure what the language model adds: a large head start and a modest gain after six epochs.</p>
+<p class="by">Luiz Felipe Piochi &middot; 10 December 2026</p>
+<ul class="links">
+<li><a class="btn solid" href="fold_recall_report.pdf">Report PDF</a></li>
+<li><a class="btn" href="demo.html">Demo</a></li>
+<li><a class="btn" href="https://github.com/lupiochi/fold-recall">Code</a></li>
+</ul>
+</div>
+<figure>
+<div class="card" id="hero-card">
+<div class="prompt"><span class="who">prompt</span>
+<div class="bubble"><span class="meta">Fold this protein.</span><span class="seq"><span id="seq-typed"><!--SLOT:learn_seq--></span><i id="seq-cursor"></i></span><span class="meta" id="seq-meta"><!--SLOT:learn_len--></span></div></div>
+<div class="pipe" id="pipe" aria-label="Pipeline">
+<div class="st"><b>ESM-2</b><em>frozen</em></div>
+<div class="st"><b>Bridge</b><em>trained</em></div>
+<div class="st"><b>OLMo-2 7B + LoRA</b><em>two passes</em></div>
+<div class="st"><b>Frame head</b><em>trained</em></div>
+<div class="st"><b>Backbone</b><em>all residues at once</em></div>
+</div>
+<div class="vidhead"><!--SLOT:learn_panels--></div>
+<div class="vidframe"><!--SLOT:learn_video--></div>
+<div class="readout"><div class="ep"><b id="ro-epoch">epoch 1</b><span>TM-score <span class="dot" style="background:#1d5fd1"></span><b id="ro-a">0.00</b> vs <span class="dot" style="background:#d17d00"></span><b id="ro-b">0.00</b></span></div><div class="ticks" id="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+<figcaption><!--SLOT:hero_caption--></figcaption>
+</figure>
+</div></section>
+
+<hr class="rule">
+<section id="results"><div class="wrap">
+<span class="num">Results</span>
+<h2>Three controls, three answers</h2>
+<div class="seg" id="seg" role="group" aria-label="Test subset">
+<button type="button" data-s="le30" aria-pressed="true">le30 (main)</button><button type="button" data-s="strict" aria-pressed="false">strict 30%</button><button type="button" data-s="all" aria-pressed="false">all chains</button>
+</div>
+<figure>
+<div class="card" id="chart-card">
+<p class="nline" id="chart-n"></p>
+<div class="chart" id="chart" role="img" aria-label="TM-score by arm, with 95 percent intervals; values are in the table of NUMBERS.md"></div>
+<div class="axis" id="chart-axis"></div>
+<p class="axtitle">TM-score on test chains, higher is better</p>
+</div>
+<figcaption><b>Figure 2.</b> le30: no detectable training relative above 30% identity. Dots are means, lines 95% intervals over clusters; the shuffled mean has no interval, so the paired difference is shown. ESMFold is a reference only.</figcaption>
+</figure>
+<div class="tiles" id="tiles">
+<div class="tile"><div class="big"><span data-f="p1"></span></div><div class="tag" id="tile-rel"></div><p>Pretrained over random weights: consistent but modest.</p></div>
+<div class="tile"><div class="big"><span data-f="p2"></span></div><div class="tag">vs scratch trunk</div><p>LLM trunk over a trunk trained on the same ESM-2 vectors.</p></div>
+<div class="tile"><div class="big"><span data-f="real"></span><span class="arrow">&rarr;</span><span data-f="shuf"></span></div><div class="tag">shuffled residues</div><p>Shuffling removes most of the score: the model reads residue order.</p></div>
+</div>
+<noscript><p class="nline">The charts need JavaScript. Every number is listed in NUMBERS.md.</p></noscript>
+</div></section>
+
+<section class="tight"><div class="wrap two">
+<div>
+<h2>Shuffle the residues and the structure goes</h2>
+</div>
+<figure>
+<div class="card"><!--SLOT:shuffle_media--></div>
+<figcaption><!--SLOT:shuffle_caption--></figcaption>
+</figure>
+</div></section>
+
+<section class="tight"><div class="wrap two">
+<div>
+<h2>A head start, not a lasting lead</h2>
+<p class="sec-intro">Validation lead of the pretrained model: {{vg1}} TM at epoch 1, {{vg6}} at epoch 6. Whether it closes with longer training is not known.</p>
+</div>
+<figure>
+<div class="card lead" id="lead-card"><div id="lead-svg"></div></div>
+<figcaption><b>Figure 4.</b> P4-LLM minus P4-LLM-R, {{val_le30}} le30 validation chains.</figcaption>
+</figure>
+</div></section>
+
+<section class="tight"><div class="wrap">
+<h2>Not only the good case</h2>
+<p class="sec-intro"><!--SLOT:gallery_intro--></p>
+<div class="gal"><!--SLOT:gallery--></div>
+<p class="axtitle" style="margin-left:0;max-width:90ch"><!--SLOT:gallery_rule--></p>
+</div></section>
+
+<section class="dark" id="built"><div class="wrap">
+<span class="num">Engineering</span>
+<h2>What I built</h2>
+
+<h3>An agent run, as recorded</h3>
+<figure>
+<div class="card trace" id="trace-card">
+<div><div class="chat" id="chat" aria-live="off"></div></div>
+<div>
+<svg class="graph" id="graph" viewBox="0 0 300 190" role="img" aria-label="LangGraph loop: guard, model, tools, finalize">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a7b4bb"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d5fd1"/></marker>
+</defs>
+<path class="ed" data-e="guard-model" d="M86,77 H110" marker-end="url(#ah)"/>
+<path class="ed" data-e="model-tools" d="M188,77 H212" marker-end="url(#ah)"/>
+<path class="ed" data-e="tools-guard" d="M252,60 C252,6 48,6 48,58" marker-end="url(#ah)"/>
+<path class="ed" data-e="model-finalize" d="M150,94 V138" marker-end="url(#ah)"/>
+<path class="ed dash" d="M48,94 C48,157 80,157 110,157" marker-end="url(#ah)"/>
+<path class="ed dash" d="M252,94 C252,157 220,157 190,157" marker-end="url(#ah)"/>
+<text class="lbl" x="150" y="40" text-anchor="middle">next turn</text>
+<text class="lbl" x="22" y="140" text-anchor="middle">limit hit</text>
+<g class="nd" data-n="guard"><rect x="10" y="60" width="76" height="34" rx="3"/><text x="48" y="82" text-anchor="middle">guard</text></g>
+<g class="nd" data-n="model"><rect x="112" y="60" width="76" height="34" rx="3"/><text x="150" y="82" text-anchor="middle">model</text></g>
+<g class="nd" data-n="tools"><rect x="214" y="60" width="76" height="34" rx="3"/><text x="252" y="82" text-anchor="middle">tools</text></g>
+<g class="nd" data-n="finalize"><rect x="112" y="140" width="76" height="34" rx="3"/><text x="150" y="162" text-anchor="middle">finalize</text></g>
+</svg>
+<div class="meters">
+<div class="meter"><div class="mh"><span>model calls</span><b id="m-turns-v">0 / {{ag_turns_max}}</b></div><div class="pips" id="m-turns"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="meter"><div class="mh"><span>tool calls</span><b id="m-tools-v">0</b></div></div>
+<div class="meter"><div class="mh"><span>spend against the item cap</span><b id="m-cost-v">0</b></div><div class="bar" id="m-cost"><i></i></div></div>
+</div>
+<div class="ctl"><button type="button" id="t-pause">Pause</button><button type="button" id="t-replay">Replay</button></div>
+</div>
+</div>
+<figcaption><b>Figure 5.</b> One recorded episode ({{ag_mut}}, {{ag_len}} residues) replayed through the real agent and tool code. All text is recorded; one pair, shown for the mechanism, not accuracy.</figcaption>
+</figure>
+
+<h3>System map</h3>
+<figure>
+<div class="card scroll" id="map-card"><!--SLOT:map--></div>
+<figcaption><b>Figure 6.</b> Top: agent and serving. Bottom: the folding model.</figcaption>
+</figure>
+
+<h3>Skills</h3>
+<div class="skills">
+<!--SLOT:skills-->
+</div>
+<p class="fine">{{ci_passed}} tests pass on GitHub CI under Python 3.11, 3.12 and 3.14 ({{ci_skipped}} skipped: two optional tools are not installed there). The container image builds and replays the demo in the same run.</p>
+</div></section>
+
+<section id="limits"><div class="wrap">
+<span class="num">Limits</span>
+<h2>What did not work</h2>
+<ul class="limits">
+<li><b>Far below ESMFold.</b> {{esmf}} vs {{llm}} TM: a controlled comparison of trunks, not a competitive folder.</li>
+<li><b>More data: not decided.</b> A 3x larger pool at equal compute: {{bvl}} {{bvl_ci}}.</li>
+<li><b>One seed per arm.</b> Seed spread unknown; the {{p1_rel}} gap could be larger or smaller.</li>
+<li><b>LLMs alone are weaker on stability.</b> Without the wild type, Claude models score {{cl_lo}} to {{cl_hi}} on matched pairs; ESM-2 650M scores {{esm2}}.</li>
+</ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div>
+<p>Cite: Piochi, L. F. (2026). fold-recall technical report. DOI to follow.</p>
+<p>The <a href="fold_recall_report.pdf">report</a> has the rest. Numbers are traced in <a href="NUMBERS.md">NUMBERS.md</a>.</p>
+</div>
+<div>
+<p>Code: MIT licence. Text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>
+</div></footer>
+<script>
+window.PAGE = <!--SLOT:data-->;
+</script>
+<script>
+<!--SLOT:js-->
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+2026-12-09 09:55:38 <node-1>
+pairs: 200 in 96 corrected units (100 registered); related pairs 92 in 46 domains, other pairs 108
+score files found: ['F0', 'F1', 'F3', 'ol7b']
+
+1. PAIR ACCURACY (chance 0.5; corrected units)
+                 model               readout            subset  n_pairs  n_units  mean  ci_low  ci_high  unit_q1  unit_median  unit_q3  ties  n_missing
+                  ol7b               Y_plain               all      200       96 0.558   0.489    0.626    0.500        0.500    1.000     0          0
+                  ol7b               Y_plain           natural       90       44 0.585   0.483    0.682    0.500        0.500    1.000     0          0
+                  ol7b               Y_plain natural_construct       16        8 0.312   0.062    0.562    0.000        0.250    0.500     0          0
+                  ol7b               Y_plain        design_pdb        6        3 0.500   0.500    0.500    0.500        0.500    0.500     0          0
+                  ol7b               Y_plain            design       88       44 0.580   0.477    0.682    0.500        0.500    1.000     0          0
+                    F1               Y_plain               all      200       96 0.795   0.740    0.847    0.500        1.000    1.000     0          0
+                    F1               Y_plain           natural       90       44 0.756   0.659    0.847    0.500        1.000    1.000     0          0
+                    F1               Y_plain natural_construct       16        8 1.000   1.000    1.000    1.000        1.000    1.000     0          0
+                    F1               Y_plain        design_pdb        6        3 0.667   0.500    1.000    0.500        0.500    0.750     0          0
+                    F1               Y_plain            design       88       44 0.818   0.750    0.886    0.500        1.000    1.000     0          0
+                    F0               Y_plain               all      200       96 0.480   0.410    0.550    0.000        0.500    0.500     0          0
+                    F0               Y_plain           natural       90       44 0.420   0.330    0.511    0.000        0.500    0.500     0          0
+                    F0               Y_plain natural_construct       16        8 0.500   0.312    0.688    0.500        0.500    0.500     0          0
+                    F0               Y_plain        design_pdb        6        3 0.500   0.500    0.500    0.500        0.500    0.500     0          0
+                    F0               Y_plain            design       88       44 0.534   0.420    0.648    0.000        0.500    1.000     0          0
+                    F3               Y_plain               all      200       96 0.815   0.753    0.872    0.500        1.000    1.000     0          0
+                    F3               Y_plain           natural       90       44 0.727   0.625    0.830    0.500        1.000    1.000     0          0
+                    F3               Y_plain natural_construct       16        8 0.938   0.812    1.000    1.000        1.000    1.000     0          0
+                    F3               Y_plain        design_pdb        6        3 0.833   0.500    1.000    0.750        1.000    1.000     0          0
+                    F3               Y_plain            design       88       44 0.886   0.818    0.955    1.000        1.000    1.000     0          0
+           burial_rule             reference               all      200       96 0.943   0.911    0.974    1.000        1.000    1.000     0          0
+           burial_rule             reference           natural       90       44 0.977   0.943    1.000    1.000        1.000    1.000     0          0
+           burial_rule             reference natural_construct       16        8 1.000   1.000    1.000    1.000        1.000    1.000     0          0
+           burial_rule             reference        design_pdb        6        3 1.000   1.000    1.000    1.000        1.000    1.000     0          0
+           burial_rule             reference            design       88       44 0.898   0.830    0.955    1.000        1.000    1.000     0          0
+              esm2_pll             reference               all      200       96 0.906   0.859    0.948    1.000        1.000    1.000     0          0
+              esm2_pll             reference           natural       90       44 0.909   0.841    0.966    1.000        1.000    1.000     0          0
+              esm2_pll             reference natural_construct       16        8 0.875   0.688    1.000    0.875        1.000    1.000     0          0
+              esm2_pll             reference        design_pdb        6        3 0.833   0.500    1.000    0.750        1.000    1.000     0          0
+              esm2_pll             reference            design       88       44 0.920   0.852    0.977    1.000        1.000    1.000     0          0
+         esmfold_plddt             reference               all      200       96 0.918   0.875    0.958    1.000        1.000    1.000     0          0
+         esmfold_plddt             reference           natural       90       44 0.938   0.886    0.977    1.000        1.000    1.000     0          0
+         esmfold_plddt             reference natural_construct       16        8 0.938   0.812    1.000    1.000        1.000    1.000     0          0
+         esmfold_plddt             reference        design_pdb        6        3 0.833   0.500    1.000    0.750        1.000    1.000     0          0
+         esmfold_plddt             reference            design       88       44 0.898   0.818    0.966    1.000        1.000    1.000     0          0
+        claude_fable_L             reference               all      200       96 0.736   0.685    0.784    0.500        0.750    1.000    52          0
+        claude_fable_L             reference           natural       90       44 0.761   0.693    0.830    0.500        0.750    1.000    20          0
+        claude_fable_L             reference natural_construct       16        8 0.719   0.531    0.906    0.500        0.750    1.000     5          0
+        claude_fable_L             reference        design_pdb        6        3 0.750   0.500    1.000    0.625        0.750    0.875     1          0
+        claude_fable_L             reference            design       88       44 0.716   0.636    0.790    0.500        0.750    1.000    26          0
+         claude_opus_L             reference               all      200       96 0.610   0.551    0.670    0.500        0.500    1.000    65          0
+         claude_opus_L             reference           natural       90       44 0.608   0.506    0.705    0.500        0.500    1.000    26          0
+         claude_opus_L             reference natural_construct       16        8 0.594   0.406    0.781    0.438        0.500    0.812     7          0
+         claude_opus_L             reference        design_pdb        6        3 0.417   0.250    0.500    0.375        0.500    0.500     5          0
+         claude_opus_L             reference            design       88       44 0.631   0.551    0.710    0.500        0.500    0.812    27          0
+       claude_sonnet_L             reference               all      200       96 0.645   0.591    0.699    0.500        0.750    0.750    79          0
+       claude_sonnet_L             reference           natural       90       44 0.571   0.491    0.651    0.250        0.500    0.750    37          0
+       claude_sonnet_L             reference natural_construct       16        8 0.750   0.500    0.938    0.688        0.875    1.000     4          0
+       claude_sonnet_L             reference        design_pdb        6        3 0.750   0.500    1.000    0.625        0.750    0.875     1          0
+       claude_sonnet_L             reference            design       88       44 0.699   0.625    0.767    0.500        0.750    0.750    37          0
+variant_hydropathy_sum exploratory reference               all      200       96 0.854   0.805    0.901    0.750        1.000    1.000     6          0
+variant_hydropathy_sum exploratory reference           natural       90       44 0.801   0.710    0.886    0.500        1.000    1.000     3          0
+variant_hydropathy_sum exploratory reference natural_construct       16        8 1.000   1.000    1.000    1.000        1.000    1.000     0          0
+variant_hydropathy_sum exploratory reference        design_pdb        6        3 1.000   1.000    1.000    1.000        1.000    1.000     0          0
+variant_hydropathy_sum exploratory reference            design       88       44 0.869   0.801    0.932    0.750        1.000    1.000     3          0
+
+2. REGISTERED T1-T3 (Holm over T1-T3 on each unit definition) and descriptive D1-D3
+comparison                               description      units  tested  acc_a  acc_b    diff  ci_low  ci_high      p    p_method  n_pairs  n_units  units_a_higher  units_a_lower  p_holm
+        T1                                 F1 - ol7b  corrected    True 0.7951 0.5582  0.2370  0.1432   0.3281 0.0000 monte_carlo      200       96              53             17  0.0000
+        T1                                 F1 - ol7b registered    True 0.8000 0.5550  0.2450  0.1550   0.3300 0.0000 monte_carlo      200      100              56             17  0.0000
+        T2                                   F1 - F0  corrected    True 0.7951 0.4800  0.3151  0.2396   0.3880 0.0000 monte_carlo      200       96              59              7  0.0000
+        T2                                   F1 - F0 registered    True 0.8000 0.4800  0.3200  0.2450   0.3950 0.0000 monte_carlo      200      100              61              7  0.0000
+        T3                    F3 - F1, related pairs  corrected    True 0.8889 0.8111  0.0778  0.0000   0.1556 0.0916 monte_carlo       92       45              10              3  0.0916
+        T3                    F3 - F1, related pairs registered    True 0.8913 0.8152  0.0761  0.0000   0.1522 0.0919 monte_carlo       92       46              10              3  0.0919
+        D1                      F3 - F1, other pairs  corrected   False 0.7500 0.7810 -0.0310 -0.1029   0.0360    NaN                  108       51               5              7     NaN
+        D1                      F3 - F1, other pairs registered   False 0.7593 0.7870 -0.0278 -0.1019   0.0370    NaN                  108       54               5              7     NaN
+        D2                        F3 - F1, all pairs  corrected   False 0.8151 0.7951  0.0200 -0.0321   0.0720    NaN                  200       96              15             10     NaN
+        D2                        F3 - F1, all pairs registered   False 0.8200 0.8000  0.0200 -0.0300   0.0700    NaN                  200      100              15             10     NaN
+        D3                                 F0 - ol7b  corrected   False 0.4800 0.5582 -0.0781 -0.1823   0.0260    NaN                  200       96              23             33     NaN
+        D3                                 F0 - ol7b registered   False 0.4800 0.5550 -0.0750 -0.1750   0.0250    NaN                  200      100              24             34     NaN
+        X1 F1 - variant hydropathy sum (exploratory)  corrected   False 0.7951 0.8542 -0.0590 -0.1163  -0.0035    NaN                  200       96              12             23     NaN
+        X1 F1 - variant hydropathy sum (exploratory) registered   False 0.8000 0.8550 -0.0550 -0.1125   0.0025    NaN                  200      100              12             23     NaN
+        X2 F3 - variant hydropathy sum (exploratory)  corrected   False 0.8151 0.8542 -0.0391 -0.1068   0.0286    NaN                  200       96              15             22     NaN
+        X2 F3 - variant hydropathy sum (exploratory) registered   False 0.8200 0.8550 -0.0350 -0.0975   0.0300    NaN                  200      100              15             22     NaN
+
+3. F3-minus-F1 gain on related pairs minus gain on the other pairs (unit bootstrap interval only)
+           n_pairs_related n_pairs_other n_units_related n_units_other gain_related gain_other difference    ci_low   ci_high n_draws_discarded excludes_zero
+corrected               92           108              45            51     0.077778  -0.031046   0.108824  0.006942   0.21226                 0          True
+registered              92           108              46            54     0.076087  -0.027778   0.103865  0.003201  0.208293                 0          True
+
+3b. EXPLORATORY: agreement with the variant-only hydropathy-sum rule (pairs both decide)
+model  pairs_decided_by_both  share_same_outcome  both_right  both_wrong  model_right_rule_wrong  model_wrong_rule_right
+   F1                    194               0.820         145          14                      12                      23
+   F0                    194               0.505          83          15                      11                      85
+   F3                    194               0.809         147          10                      16                      21
+ ol7b                    194               0.536          92          12                      14                      76
+
+4. SEQUENCE AWARENESS (wild type above its own shuffle)
+model readout  n_units  mean  ci_low  ci_high  unit_min  unit_q1  unit_median  unit_q3  unit_max  n_missing  median_wt  median_shuf  n_domains  sequence_aware
+ ol7b Y_plain       96 0.533   0.434    0.630       0.0      0.0          1.0      1.0       1.0          0     -0.482       -0.482        100           False
+   F1 Y_plain       96 0.575   0.476    0.674       0.0      0.0          1.0      1.0       1.0          0     -1.139       -4.596        100           False
+   F0 Y_plain       96 0.519   0.422    0.616       0.0      0.0          1.0      1.0       1.0          0     -2.578       -2.531        100           False
+   F3 Y_plain       96 0.691   0.597    0.781       0.0      0.0          1.0      1.0       1.0          0      9.979       -7.473        100            True
+
+   low Yes+No mass on the 400 variants
+model readout  n_items  n_low_mass  share_low_mass  joint_mass_median  flagged
+ ol7b Y_plain      400           0           0.000              0.714    False
+   F1 Y_plain      400          91           0.228              0.999    False
+   F0 Y_plain      400           0           0.000              0.643    False
+   F3 Y_plain      400          55           0.138              1.000    False
+
+5. ACCURACY BY THE E-VALUE OF THE TEST DOMAIN TO ITS NEAREST TRAINING DOMAIN (corrected units)
+model              bin  n_pairs  n_units  mean  ci_low  ci_high
+   F1 0.001 < E <= 0.1       12        6 0.583   0.333    0.833
+   F1          E > 0.1      188       90 0.809   0.754    0.861
+   F0 0.001 < E <= 0.1       12        6 0.083   0.000    0.250
+   F0          E > 0.1      188       90 0.506   0.435    0.578
+   F3       E <= 0.001       90       44 0.886   0.818    0.955
+   F3 0.001 < E <= 0.1       22       11 0.636   0.455    0.818
+   F3          E > 0.1       88       41 0.787   0.683    0.878
+
+6. MASKING (positive = masking the substituted residue raises harmful variants more than harmless ones; tested for F1 only)
+model      units  n_variants  n_missing  n_units_total  n_units  mean_D_broken  mean_D_tolerated   diff  ci_low  ci_high      p    p_method  units_positive  units_negative  tested
+   F1  corrected         400          0             96       96         1.6215            0.8931 0.7284 -0.9305   2.3862 0.3989 monte_carlo              48              48    True
+   F1 registered         400          0            100      100         1.6859            0.9451 0.7407 -0.9094   2.3959 0.3751 monte_carlo              50              50    True
+   F0  corrected         400          0             96       96        -0.0014           -0.0113 0.0099 -0.0419   0.0621    NaN                          52              44   False
+   F0 registered         400          0            100      100        -0.0083           -0.0109 0.0026 -0.0527   0.0562    NaN                          55              45   False
+   F3  corrected         400          0             96       96         3.0989            2.2908 0.8081 -1.1036   2.7374    NaN                          51              45   False
+   F3 registered         400          0            100      100         3.2222            2.4274 0.7948 -1.0545   2.6766    NaN                          54              46   False
+ base  corrected         400          0             96       96         0.0018           -0.0008 0.0026 -0.0005   0.0056    NaN                          55              41   False
+ base registered         400          0            100      100         0.0017           -0.0004 0.0020 -0.0009   0.0050    NaN                          57              43   False
+check: every shuffle has exactly its variant's hydropathy sum, so the hydropathy-sum rule scores the shuffled pairs as the real ones
+
+9. COMPOSITION CONTROL: accuracy on residue-shuffled variants (corrected units; chance 0.5; the hydropathy-sum rule scores the same on the shuffled and the real pairs, see accuracy table 1)
+model                   on            subset  n_pairs  n_units  mean  ci_low  ci_high  ties  n_missing
+   F1 shuffles (mean of 3)               all      200       96 0.746   0.693    0.797     0          0
+   F1 shuffles (mean of 3)           natural       90       44 0.676   0.585    0.767     0          0
+   F1 shuffles (mean of 3) natural_construct       16        8 0.812   0.625    0.938     0          0
+   F1 shuffles (mean of 3)        design_pdb        6        3 0.667   0.500    1.000     0          0
+   F1 shuffles (mean of 3)            design       88       44 0.807   0.739    0.875     0          0
+   F0 shuffles (mean of 3)               all      200       96 0.527   0.449    0.602     0          0
+   F0 shuffles (mean of 3)           natural       90       44 0.517   0.403    0.625     0          0
+   F0 shuffles (mean of 3) natural_construct       16        8 0.438   0.250    0.625     0          0
+   F0 shuffles (mean of 3)        design_pdb        6        3 0.500   0.000    1.000     0          0
+   F0 shuffles (mean of 3)            design       88       44 0.557   0.432    0.670     0          0
+   F3 shuffles (mean of 3)               all      200       96 0.714   0.656    0.771     0          0
+   F3 shuffles (mean of 3)           natural       90       44 0.648   0.568    0.727     0          0
+   F3 shuffles (mean of 3) natural_construct       16        8 0.688   0.375    0.938     0          0
+   F3 shuffles (mean of 3)        design_pdb        6        3 0.667   0.500    1.000     0          0
+   F3 shuffles (mean of 3)            design       88       44 0.773   0.682    0.852     0          0
+ ol7b shuffles (mean of 3)               all      200       96 0.476   0.405    0.547     0          0
+ ol7b shuffles (mean of 3)           natural       90       44 0.557   0.443    0.670     0          0
+ ol7b shuffles (mean of 3) natural_construct       16        8 0.375   0.188    0.625     0          0
+ ol7b shuffles (mean of 3)        design_pdb        6        3 0.333   0.000    0.500     0          0
+ ol7b shuffles (mean of 3)            design       88       44 0.420   0.330    0.523     0          0
+
+   change from the accuracy on the real variants (shuffled minus real, paired over the pairs)
+model      units  acc_a  acc_b   diff  ci_low  ci_high  n_units  units_a_higher  units_a_lower
+   F1  corrected  0.746  0.795 -0.049  -0.109    0.010       96              12             23
+   F1 registered  0.745  0.800 -0.055  -0.120    0.010      100              13             24
+   F0  corrected  0.527  0.480  0.047  -0.052    0.146       96              30             25
+   F0 registered  0.530  0.480  0.050  -0.050    0.150      100              32             26
+   F3  corrected  0.714  0.815 -0.102  -0.180   -0.023       96              12             31
+   F3 registered  0.710  0.820 -0.110  -0.185   -0.035      100              12             33
+ ol7b  corrected  0.476  0.558 -0.082  -0.172    0.005       96              24             37
+ ol7b registered  0.475  0.555 -0.080  -0.170    0.010      100              25             37
+
+   single shuffles (all pairs, corrected units)
+model         on  mean  ci_low  ci_high
+   F1 shuffle s1 0.593   0.523    0.661
+   F1 shuffle s2 0.658   0.594    0.720
+   F1 shuffle s3 0.671   0.601    0.740
+   F0 shuffle s1 0.484   0.417    0.557
+   F0 shuffle s2 0.447   0.383    0.511
+   F0 shuffle s3 0.546   0.480    0.612
+   F3 shuffle s1 0.602   0.529    0.674
+   F3 shuffle s2 0.616   0.549    0.681
+   F3 shuffle s3 0.661   0.596    0.724
+ ol7b shuffle s1 0.570   0.508    0.633
+ ol7b shuffle s2 0.424   0.357    0.490
+ ol7b shuffle s3 0.538   0.469    0.606
+
+   agreement of the outcomes
+model  pairs_decided_on_real_and_shuffled  share_same_outcome_real_vs_shuffled  pairs_decided_with_the_rule  share_same_outcome_as_rule_on_shuffles  n_missing_pairs
+   F1                                 200                                0.745                          194                                   0.789                0
+   F0                                 200                                0.520                          194                                   0.531                0
+   F3                                 200                                0.670                          194                                   0.722                0
+ ol7b                                 200                                0.510                          194                                   0.464                0
+
+   REGISTERED READING OF F1 (corrected units decide, registered beside)
+{
+ "corrected": {
+  "verdict": "not decided",
+  "above_chance_on_shuffles": true,
+  "delta_upper_below_zero": false,
+  "delta_lower_at_or_above_minus_margin": false,
+  "margin": 0.1
+ },
+ "registered": {
+  "verdict": "not decided",
+  "above_chance_on_shuffles": true,
+  "delta_upper_below_zero": false,
+  "delta_lower_at_or_above_minus_margin": false,
+  "margin": 0.1
+ }
+}
+
+7. VALIDATION CURVES (epoch 0 = untrained; selected epoch per arm: {'F1': 4, 'F0': 4, 'F3': 4})
+arm  epoch  val_accuracy  val_margin
+ F1      0        0.5159      0.0011
+ F1      1        0.7341      2.3904
+ F1      2        0.7373      5.4789
+ F1      3        0.7436      6.6554
+ F1      4        0.7468      6.5263
+ F0      0        0.5159      0.0011
+ F0      1        0.5788      0.0011
+ F0      2        0.4092     -0.0075
+ F0      3        0.3662     -0.0105
+ F0      4        0.4506     -0.0418
+ F3      0        0.5159      0.0011
+ F3      1        0.7787      3.2213
+ F3      2        0.7850      4.5387
+ F3      3        0.8057      9.9253
+ F3      4        0.8121      9.0814
+
+8. READING RULES (corrected units decide; registered units beside)
+{
+ "corrected": {
+  "units": "corrected",
+  "T1_F1_minus_untrained": {
+   "diff": 0.23697916666666666,
+   "p_holm": 2.9999850000749997e-05,
+   "holds": true
+  },
+  "T2_F1_minus_F0": {
+   "diff": 0.3151041666666667,
+   "p_holm": 1.4999925000374999e-05,
+   "holds": true
+  },
+  "T3_F3_minus_F1_related": {
+   "diff": 0.07777777777777778,
+   "p_holm": 0.09160454197729011,
+   "holds": false
+  },
+  "T4_masking_F1": {
+   "diff": 0.7284446595926793,
+   "p": 0.3988880055599722,
+   "holds": false
+  },
+  "F1_validation_exceeded_floor": true,
+  "training_teaches_reading_the_substitution": false,
+  "what_was_learned_is_not_the_substitution": false,
+  "F3_helps_on_the_related_pairs": false,
+  "trained_model_is_helped_by_relatives_of_the_test_proteins": false,
+  "F1_reported_as_not_learned": false
+ },
+ "registered": {
+  "units": "registered",
+  "T1_F1_minus_untrained": {
+   "diff": 0.245,
+   "p_holm": 1.4999925000374999e-05,
+   "holds": true
+  },
+  "T2_F1_minus_F0": {
+   "diff": 0.32,
+   "p_holm": 1.4999925000374999e-05,
+   "holds": true
+  },
+  "T3_F3_minus_F1_related": {
+   "diff": 0.07608695652173914,
+   "p_holm": 0.09187954060229699,
+   "holds": false
+  },
+  "T4_masking_F1": {
+   "diff": 0.7407477573938971,
+   "p": 0.3750731246343768,
+   "holds": false
+  },
+  "F1_validation_exceeded_floor": true,
+  "training_teaches_reading_the_substitution": false,
+  "what_was_learned_is_not_the_substitution": false,
+  "F3_helps_on_the_related_pairs": false,
+  "trained_model_is_helped_by_relatives_of_the_test_proteins": false,
+  "F1_reported_as_not_learned": false
+ }
+}
+
+wrote $Q/runs/results/p2_comp_*.csv and $Q/runs/results/p2_comp_reading.json
+analyze exit 0
+2026-12-09 09:55:43

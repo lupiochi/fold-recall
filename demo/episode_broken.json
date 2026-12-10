@@ -1,0 +1,75 @@
+{
+ "format": "foldrecall-episode/1",
+ "model": "claude-opus-5-5",
+ "sequence": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELDSALGVSVDWLLN",
+ "prompt_sha256": "f3f3261cb56cb1a8fcb70fa9117c372a6e1aa2858b267ff1fac0ba3641e2576c",
+ "recorded": "live smoke test of the arm-T agent, 2026-12-08, one development item",
+ "truth": {
+  "domain": "1R69.pdb",
+  "mutation": "A49D",
+  "label": "broken",
+  "dg": -0.6128777417629712,
+  "dg_wild_type": 3.1718954353110544
+ },
+ "recorded_cost_usd": 0.058336,
+ "recorded_tool_results": [
+  {
+   "name": "fold_confidence",
+   "arguments": {
+    "sequence": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELDSALGVSVDWLLN"
+   },
+   "result": "{\"length\":61,\"mean_plddt\":83.1,\"low_confidence_segments\":[],\"calibration\":{\"folded_domains\":{\"median\":81.31,\"q10\":69.8,\"q90\":88.0},\"shuffled\":{\"median\":52.07,\"q10\":41.42,\"q90\":69.63},\"n_folded\":98,\"n_shuffled\":98}}"
+  },
+  {
+   "name": "plm_profile",
+   "arguments": {
+    "sequence": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELDSALGVSVDWLLN"
+   },
+   "result": "{\"length\":61,\"mean_pll\":-1.4833,\"lowest_positions\":[{\"pos\":49,\"residue\":\"D\",\"logprob\":-11.9097},{\"pos\":1,\"residue\":\"S\",\"logprob\":-5.9552},{\"pos\":32,\"residue\":\"E\",\"logprob\":-5.1422},{\"pos\":16,\"residue\":\"N\",\"logprob\":-3.947},{\"pos\":12,\"residue\":\"Q\",\"logprob\":-3.4052}],\"calibration\":{\"folded_domains\":{\"median\":-1.934,\"q10\":-2.3642,\"q90\":-1.4063},\"shuffled\":{\"median\":-2.8846,\"q10\":-3.0464,\"q90\":-2.729},\"n_folded\":98,\"n_shuffled\":98}}"
+  }
+ ],
+ "replies": [
+  {
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_015ayPnwRT86WKaewp7cthCQ",
+     "name": "fold_confidence",
+     "input": {
+      "sequence": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELDSALGVSVDWLLN"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_019mTaHj8owKgE7d6RThK92N",
+     "name": "plm_profile",
+     "input": {
+      "sequence": "SISSRVKSKRIQLGLNQAELAQKVGTTQQSIEQLENGKTKRPRFLPELDSALGVSVDWLLN"
+     }
+    }
+   ],
+   "stop_reason": "tool_use",
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 2154,
+    "output_tokens": 454
+   }
+  },
+  {
+   "content": [
+    {
+     "type": "text",
+     "text": "1. **p_fold ≈ 0.25.** This is a helix-turn-helix DNA-binding domain of the Cro/C1 (XRE) family. The wild-type fold is plausible: ESMFold is confident in a structure (mean pLDDT 83.1, typical of folded domains), and the language-model score overall looks natural (−1.48, near the top of the folded reference set). One position stands out, though. Asp49 gets a log-probability of −11.9, far below any other residue. In this family that spot in helix 4 normally holds a buried hydrophobic residue, so D49 is probably the introduced mutation. A charged residue there would likely disrupt the core. Domains of this family are often only marginally stable to begin with, so I lean towards \"not stably folded\".\n\n2. **Secondary structure (if it folds):** five helices.\n   - Helix 1: residues 3–13\n   - Helix 2: residues 17–24\n   - Helix 3, the DNA-recognition helix: residues 28–36\n   - Loop: residues 37–44\n   - Helix 4: residues 45–52\n   - Helix 5: residues 56–60\n\n3. **Contacts:** these come from the usual helix packing in this family. Helix 1 packs against helices 2, 3 and 4, and helix 5 against helices 1 and 4. They are inferred from sequence and family knowledge, not from any structure.\n\n{\"p_fold\": 0.25, \"ss\": \"CCHHHHHHHHHHHCCCHHHHHHHHCCCHHHHHHHHHCCCCCCCCHHHHHHHHCCCHHHHHC\", \"contacts\": [[6, 52, 0.4], [10, 48, 0.4], [9, 52, 0.3], [13, 48, 0.35], [10, 31, 0.4], [13, 31, 0.35], [14, 31, 0.3], [6, 56, 0.3], [3, 59, 0.25], [7, 59, 0.3], [20, 34, 0.45], [19, 31, 0.35], [24, 31, 0.3], [20, 44, 0.35], [17, 45, 0.25], [21, 48, 0.3], [34, 45, 0.3], [31, 48, 0.3], [35, 48, 0.25], [48, 60, 0.3], [11, 24, 0.35], [13, 24, 0.3], [7, 20, 0.3], [44, 58, 0.3], [52, 58, 0.2]]}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 3030,
+    "output_tokens": 1426
+   }
+  }
+ ]
+}

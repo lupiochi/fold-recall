@@ -1,0 +1,7 @@
+subset,reading,holds
+le30,"[<=30% subset] Text pretraining helps (P1 lower bound > 0, Holm p < 0.05, difference >= 0.02 TM)",True
+le30,"[<=30% subset] The LLM trunk beats a trunk trained from scratch on the same vectors (P2 lower bound > 0, Holm p < 0.05)",True
+le30,[<=30% subset] The model reads the sequence order (P3 lower bound >= 0.05),True
+strict30,"[strict 30% subset] Text pretraining helps (P1 lower bound > 0, Holm p < 0.05, difference >= 0.02 TM)",True
+strict30,"[strict 30% subset] The LLM trunk beats a trunk trained from scratch on the same vectors (P2 lower bound > 0, Holm p < 0.05)",True
+strict30,[strict 30% subset] The model reads the sequence order (P3 lower bound >= 0.05),True
