@@ -12,7 +12,7 @@ AUTHOR = "Luiz Felipe Piochi"
 TITLE = "What does the language model actually add?"
 SUBTITLE = "Controlled tests of recall versus reasoning when large language models meet protein questions"
 DATE = "2026-12-10"
-DOI = "10.5281/zenodo.TBD"
+DOI = "10.5281/zenodo.25055978"
 
 REFS = {
     "rumifold": dict(
@@ -66,8 +66,7 @@ BIBTEX_ME = f"""@techreport{{foldrecall2026,
   title       = {{What does the language model actually add? Controlled tests of recall versus reasoning when large language models meet protein questions}},
   year        = {{2026}},
   month       = dec,
-  doi         = {{{DOI}}},
-  note        = {{Placeholder DOI until the record is minted}}
+  doi         = {{{DOI}}}
 }}"""
 
 USED_KEYS = []
@@ -500,7 +499,7 @@ def tex_doc():
 \linespread{0.95}
 \title{What does the language model actually add?\\[0.3em]\large Controlled tests of recall versus reasoning when large language models meet protein questions}
 \author{Luiz Felipe Piochi}
-\date{10 December 2026}
+\date{10 December 2026\\[0.4em]\small DOI \url{10.5281/zenodo.25055978}\\\url{https://github.com/lupiochi/fold-recall} \quad \url{https://luizpiochi.com/fold-recall/}}
 """
         + tex_color_defs()
         + r"""

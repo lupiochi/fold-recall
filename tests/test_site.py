@@ -122,7 +122,11 @@ def test_rule_rows_are_ordered_and_well_formed():
 
 
 # The only external addresses the pages may carry, each as a plain link (<a href>), never as a loaded resource.
-ALLOWED_LINKS = ("https://creativecommons.org/licenses/by/4.0/", "https://github.com/lupiochi/fold-recall")
+ALLOWED_LINKS = (
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://github.com/lupiochi/fold-recall",
+    "https://doi.org/10.5281/zenodo.25055978",
+)
 AUTHOR_NAME = "luiz felipe piochi"  # the author's name is the one permitted use of the private string "luiz"
 
 

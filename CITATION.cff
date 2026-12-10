@@ -6,8 +6,9 @@ authors:
   - family-names: "Piochi"
     given-names: "Luiz Felipe"
 date-released: 2026-12-10
-# doi: 10.5281/zenodo.TBD   (placeholder until the Zenodo record is minted; replace and uncomment)
-# repository-code: add the repository address once it is published
+doi: 10.5281/zenodo.25055978
+repository-code: "https://github.com/lupiochi/fold-recall"
+url: "https://luizpiochi.com/fold-recall/"
 # CFF 1.2.0 allows only "software" or "dataset" as the top-level type, so the report type is given in preferred-citation.
 preferred-citation:
   type: report
@@ -18,4 +19,4 @@ preferred-citation:
   year: 2026
   month: 12
   date-released: 2026-12-10
-  # doi: 10.5281/zenodo.TBD   (placeholder)
+  doi: 10.5281/zenodo.25055978

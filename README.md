@@ -75,6 +75,6 @@ The report lists the rest.
 
 ## Cite and licence
 
-Cite the report: Piochi, L. F., "What does the language model actually add? Controlled tests of recall versus reasoning when large language models meet protein questions", 2026 (see `CITATION.cff`; the DOI is a placeholder until the Zenodo record exists).
+Cite the report: Piochi, L. F., "What does the language model actually add? Controlled tests of recall versus reasoning when large language models meet protein questions", 2026, [doi:10.5281/zenodo.25055978](https://doi.org/10.5281/zenodo.25055978) (see `CITATION.cff`).
 
 Code is under the MIT licence (`LICENSE`). The report and the project page are under CC BY 4.0 (`LICENSE-docs.md`). Third-party data and model weights keep their own licences: the tables here hold values derived from the mega-scale stability dataset of Tsuboyama et al. 2023, UniProtKB/Swiss-Prot and the AlphaFold Protein Structure Database, all three released under CC BY 4.0.
